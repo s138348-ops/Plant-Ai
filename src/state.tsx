@@ -8,7 +8,7 @@ import { getPref, setPref, store, type StorageMode } from './lib/storage';
 import { SHOWCASE_ID, showcaseAmmonia } from './data/showcase';
 
 export type PageId =
-  | 'home' | 'guide' | 'assistant' | 'dashboard' | 'market' | 'technical' | 'pfd' | 'layout' | 'locations' | 'renewable'
+  | 'home' | 'guide' | 'assistant' | 'dashboard' | 'locations'
   | 'capex' | 'opex' | 'financial' | 'tax' | 'sensitivity' | 'recommendations' | 'database' | 'sources' | 'validation' | 'reports' | 'saved' | 'settings';
 
 export type Theme = 'system' | 'light' | 'dark';

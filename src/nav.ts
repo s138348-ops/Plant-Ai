@@ -23,14 +23,7 @@ export const NAV: NavGroup[] = [
     { id: 'sensitivity', label: 'Sensitivity & risk', needsProject: true },
   ] },
   { group: 'Market & location', hint: 'Customers, site and energy', items: [
-    { id: 'market', label: 'Market analysis', needsProject: true },
     { id: 'locations', label: 'Location comparison', needsProject: true },
-    { id: 'renewable', label: 'Renewable energy', needsProject: true },
-  ] },
-  { group: 'Plant design', hint: 'Process, equipment and layout', items: [
-    { id: 'technical', label: 'Technical & engineering', needsProject: true },
-    { id: 'pfd', label: 'Process flow diagram', needsProject: true },
-    { id: 'layout', label: 'Plant layout & area', needsProject: true },
   ] },
   { group: 'Data & settings', hint: 'Cited Omani data and sources', items: [
     { id: 'database', label: 'Omani economic database', needsProject: false },
@@ -59,6 +52,6 @@ export function journeyStep(p: PageId, hasProject: boolean): JourneyKey | null {
   if (p === 'dashboard' || p === 'recommendations' || p === 'assistant') return 'result';
   if (p === 'reports') return 'report';
   const g = groupOf(p)?.group;
-  if (g === 'Money' || g === 'Market & location' || g === 'Plant design') return 'details';
+  if (g === 'Money' || g === 'Market & location') return 'details';
   return null;
 }

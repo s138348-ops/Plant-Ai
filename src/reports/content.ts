@@ -15,9 +15,6 @@ export interface ReportOptions { includeAi: boolean; aiText?: string; sections: 
 export const SECTION_KEYS: { key: string; label: string }[] = [
   { key: 'summary', label: 'Executive summary' },
   { key: 'project', label: 'Project description' },
-  { key: 'market', label: 'Market analysis' },
-  { key: 'technical', label: 'Technical & engineering' },
-  { key: 'pfd', label: 'Process flow diagram' },
   { key: 'location', label: 'Location analysis' },
   { key: 'capex', label: 'Capital expenditure' },
   { key: 'opex', label: 'Operating expenditure' },
@@ -90,34 +87,6 @@ export function buildReport(spec: ProjectSpec, a: FullAnalysis, o: ReportOptions
       ],
     });
   }
-  if (on('market')) {
-    const m = tpl.marketNotes;
-    S.push({
-      title: 'Market analysis',
-      paras: [`Assumed selling price ${price(i.price)} OMR/${i.unit} (${tpl.priceKind}); market range ${price(tpl.priceRange[0])}–${price(tpl.priceRange[1])}. Basis: ${tpl.priceBasis}. Saleable share of production: ${pct(i.salesFraction, 0)}.`],
-      tables: [{ head: ['Aspect', 'Assessment'], rows: [['Demand', m.demand], ['Competitors', m.competitors], ['Customers', m.customers], ['Channels', m.channels], ['Import/export', m.importExport], ['Seasonality', m.seasonality], ['Risks', m.risks]] }],
-    });
-  }
-  if (on('technical')) {
-    const mb = materialBalance(i, tpl);
-    const u = utilities(i);
-    S.push({
-      title: 'Technical & engineering',
-      paras: [`Selected technology: ${tpl.technologies.find((x) => x.selected)?.name ?? tpl.technologies[0]?.name ?? '—'}. ${tpl.materialBalanceNote}`, tpl.energyNote, `Utilities at steady state: electricity ${qty(u.electricityMWh)} MWh/yr (${qty(u.averageLoadKW)} kW average), water ${qty(u.waterM3)} m³/yr, gas ${qty(u.gasMMBtu)} MMBtu/yr. CO₂: ${qty(u.co2Total)} t/yr (Scope 1 ${qty(u.co2Scope1)}, Scope 2 ${qty(u.co2Scope2)}).`],
-      bullets: [...tpl.safety.map((s) => `Safety: ${s}`), ...tpl.wastes.map((s) => `Waste: ${s}`)],
-      tables: [
-        { head: ['Stream', 'In/Out', `Per ${i.unit}`, 'Unit', 'Per year'], rows: mb.rows.map((x) => [x.stream, x.direction, Number(x.perUnit.toPrecision(4)), x.unit, qty(x.perYear)]) },
-        ...(i.gasMMBtuPerUnit > 0
-          ? [(() => {
-              const g = gasDetails(i);
-              return { head: ['Natural gas (feedstock & fuel)', 'Value'], rows: [['Supply route', g.label], ['Price', `USD ${g.priceUsd.toFixed(2)}/MMBtu (HHV) = ${full(g.priceOmrPerT)} OMR/t`], ['Lower heating value (LHV)', `${g.lhvMJperKg.toFixed(1)} MJ/kg (IPCC 2006)`], [`Gas per ${i.unit}`, `${i.gasMMBtuPerUnit} MMBtu = ${qty(g.kgPerUnit)} kg`], ['Gas per year', `${qty(g.mmbtuYear)} MMBtu = ${qty(g.tonnesYear)} t = ${qty(g.gjLhvYear)} GJ (LHV)`], ...(g.sm3PerDay !== null ? [['Flow (≈ 0.75 kg/Sm³)', `${qty(g.sm3PerDay)} Sm³/day (${g.mmscfd!.toFixed(2)} MMSCFD)`]] : []), ['Gas cost per year', `${full(g.costOmrYear)} OMR`]] };
-            })()]
-          : []),
-        { head: ['Major equipment'], rows: tpl.equipmentList.map((e) => [e]) },
-      ],
-    });
-  }
-  if (on('pfd')) S.push({ title: tpl.pfd.diagramType === 'PFD' ? 'Process flow diagram' : 'Operational workflow', paras: ['Conceptual diagram generated from the archetype (simplified ISO 10628 symbols). Not for construction.'], tables: [], image: 'pfd' });
   if (on('location')) {
     const rows = compareLocations(spec).slice(0, 8);
     S.push({

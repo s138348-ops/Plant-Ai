@@ -1698,7 +1698,7 @@ h1, .page-head h1, .hero h1 { font-weight: 540; letter-spacing: -0.012em; }
 .btn.primary:hover:not(:disabled) { background: var(--accent-strong); background-image: none; border-color: var(--accent-strong); color: var(--accent-text); }
 
 /* --- Hero: warm maroon twilight, gold dawn glow, keeps the lattice screen --- */
-.hero { background-image: var(--lattice), radial-gradient(85% 120% at 78% 24%, rgba(184, 134, 47, 0.30) 0%, transparent 55%), linear-gradient(158deg, var(--hero-2), var(--hero-1) 72%); background-size: 56px 56px, auto, auto; }
+.hero { background-image: radial-gradient(85% 120% at 80% 22%, rgba(184, 134, 47, 0.22) 0%, transparent 56%), linear-gradient(158deg, var(--hero-2), var(--hero-1) 74%); background-size: auto; }
 .hero-lead { color: #eccb6f; }
 .eyebrow.on-dark .eyebrow-icon { color: #eccb6f; }
 .hero-desc { color: #ead9c6; }

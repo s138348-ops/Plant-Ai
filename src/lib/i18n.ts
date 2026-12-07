@@ -113,15 +113,13 @@ const RELABEL: Record<string, { en: string; ar: string }> = {
   Start: { en: 'Overview', ar: 'نظرة عامة' },
   'Your result': { en: 'Decision', ar: 'القرار' },
   Money: { en: 'Economics', ar: 'الجدوى المالية' },
-  'Market & location': { en: 'Market & site', ar: 'الطلب والموقع' },
-  'Plant design': { en: 'Engineering', ar: 'الهندسة' },
+  'Market & location': { en: 'Location', ar: 'الموقع' },
   'Data & settings': { en: 'Data room', ar: 'مركز البيانات' },
   // section hints
   'Your idea and your projects': { en: 'Your idea and saved studies', ar: 'فكرتك ودراساتك المحفوظة' },
   'Is the idea worth it?': { en: 'Is it worth building?', ar: 'هل يستحق التنفيذ؟' },
   'Investment, costs, profit, tax, risk': { en: 'Capex, opex, returns, tax and risk', ar: 'رأس المال والتشغيل والعوائد والضريبة والمخاطر' },
-  'Customers, site and energy': { en: 'Demand, site and energy', ar: 'الطلب والموقع والطاقة' },
-  'Process, equipment and layout': { en: 'Process, equipment and site layout', ar: 'العملية والمعدات وتخطيط الموقع' },
+  'Customers, site and energy': { en: 'Compare industrial locations', ar: 'مقارنة المواقع الصناعية' },
   'Cited Omani data and sources': { en: 'Cited Omani data and references', ar: 'بيانات عُمانية موثقة ومراجعها' },
   // page / tab titles
   'Home & projects': { en: 'Workspace', ar: 'مساحة العمل' },
