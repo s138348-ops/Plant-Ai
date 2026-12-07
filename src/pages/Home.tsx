@@ -189,7 +189,7 @@ export default function Home() {
             <div className="showcase-card">
               <div>
                 <div className="small muted">Saved showcase project</div>
-                <b>Green ammonia 400,000 t/yr – Duqm (feasible case)</b>
+                <b>Green ammonia 380,000 t/yr – Duqm (feasible case)</b>
                 <div className="small muted">Database defaults plus two cited customer choices: a green-premium offtake price and Chinese alkaline electrolysers.</div>
               </div>
               <button className="btn primary" disabled={!!busy} onClick={() => { const existing = projects.find((p) => p.id === SHOWCASE_ID); setSpec(existing ?? showcaseAmmonia()); go('dashboard'); }}>
