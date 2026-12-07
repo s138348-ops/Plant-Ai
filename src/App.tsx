@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { t } from './lib/i18n';
 import { useApp, type PageId } from './state';
-import { ErrorBoundary, Seg, Spinner } from './ui/components';
+import { ErrorBoundary, Spinner } from './ui/components';
 import { LogoLockup, LogoMark } from './ui/Logo';
 import { Icon } from './ui/icons';
 import { NAV, JOURNEY, groupOf, itemOf, journeyStep } from './nav';
@@ -148,8 +148,23 @@ export default function App() {
               {ai.mode === 'artifact' ? 'AI: Claude (viewer)' : ai.mode === 'server' ? (ai.provider === 'gemini' ? 'AI: Gemini (live)' : 'AI: Claude API') : 'Offline mode · cited data'}
             </span>
           )}
-          <Seg value={lang} onChange={setLang} options={[{ v: 'en', label: 'EN' }, { v: 'ar', label: 'ع' }]} />
-          <Seg value={theme} onChange={setTheme} options={[{ v: 'light', label: '☀' }, { v: 'system', label: 'A' }, { v: 'dark', label: '☾' }]} />
+          <div className="topbar-controls">
+            <button type="button" className="tc-lang" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label={t('Language')} title={t('Language')}>
+              <Icon name="globe" size={14} />
+              <span>{lang === 'en' ? 'EN' : 'ع'}</span>
+            </button>
+            <div className="tc-theme" role="group" aria-label={t('Theme')}>
+              {([
+                { v: 'light' as const, icon: 'sun' as const },
+                { v: 'system' as const, icon: 'auto' as const },
+                { v: 'dark' as const, icon: 'moon' as const },
+              ]).map((o) => (
+                <button key={o.v} type="button" className={theme === o.v ? 'on' : ''} aria-label={o.v} aria-pressed={theme === o.v} onClick={() => setTheme(o.v)}>
+                  <Icon name={o.icon} size={13} />
+                </button>
+              ))}
+            </div>
+          </div>
         </header>
         <div className="subnav hide-mobile">
           <div className="subnav-items" role="tablist" aria-label={group ? t(group.group) : undefined}>

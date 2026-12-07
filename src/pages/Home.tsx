@@ -103,7 +103,6 @@ export default function Home() {
           <p className="hero-desc"><>Describe a business idea in a sentence and get back a complete first pass at its numbers: investment, running costs, revenue, tax and return – pre-filled from cited Omani data, then yours to adjust and read in plain language. First time here? Open the <a href="#" onClick={(e) => { e.preventDefault(); go('guide'); }}>guide & glossary</a> or ask the assistant (bottom-right).</></p>
           <div className="hero-cta">
             <button className="btn light" onClick={() => { const el = document.getElementById('idea'); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el?.focus(), 400); }}>Start your feasibility study</button>
-            <button className="btn dark" onClick={() => go('validation')}>Checked against {VALIDATION_CASES.length} real projects</button>
           </div>
         </div>
         <span className="hero-render-note">Candidate locations across Oman · illustrative</span>
@@ -258,38 +257,6 @@ export default function Home() {
         </>
       )}
 
-      <Panel title="Recent projects" actions={<button className="btn sm" onClick={() => go('saved')}>{t('Saved projects & comparison')}</button>}>
-        {projects.length === 0 ? (
-          <div className="small muted">No saved projects yet.</div>
-        ) : (
-          <div className="table-wrap">
-            <table className="t compact">
-              <thead>
-                <tr>
-                  <th>{t('Project name')}</th>
-                  <th>Archetype</th>
-                  <th>Updated</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {projects.slice(0, 8).map((p) => (
-                  <tr key={p.id}>
-                    <td>{p.name}</td>
-                    <td className="small">{p.customTemplate?.name ?? findTemplate(p.templateId)?.name ?? p.templateId}</td>
-                    <td className="small muted">{p.updatedAt.slice(0, 16).replace('T', ' ')}</td>
-                    <td>
-                      <button className="btn sm" onClick={() => { setSpec(p); go('dashboard'); }} disabled={spec?.id === p.id}>
-                        {spec?.id === p.id ? 'Open' : t('Open')}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Panel>
       <div className="tiny muted">Payback and IRR shown as “—” or “not reached” ({yrs(null)}) when they do not exist for the cash-flow profile.</div>
     </div>
   );

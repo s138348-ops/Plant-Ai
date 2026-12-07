@@ -1,11 +1,10 @@
 import { useId } from 'react';
 
 /**
- * Platform mark: a simplified silhouette of Oman – the mainland crescent along the Gulf of
- * Oman and Arabian Sea, with its sharp eastward point near Sur/Ras al Hadd, and Musandam as
- * its own small landmass to the north – digitised from real coastline/border reference
- * points, with a gold dot marking the capital, Muscat. Original artwork; it deliberately
- * avoids national emblems.
+ * Platform mark: a simplified silhouette of Oman, traced from a published political-boundary
+ * map (country outline and the capital's position only – not the source map's colours, grid
+ * or labels) and redrawn from scratch as a plain two-tone shape, with a gold dot marking the
+ * capital, Muscat. Original artwork; it deliberately avoids national emblems.
  */
 export function LogoMark({ size = 36, title }: { size?: number; title?: string }) {
   const id = useId().replace(/:/g, '');
@@ -28,10 +27,9 @@ export function LogoMark({ size = 36, title }: { size?: number; title?: string }
       <rect width="48" height="48" rx="13" fill={`url(#${id}bg)`} />
       <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.5" />
       <g fill={`url(#${id}cy)`} stroke="#ffffff" strokeOpacity="0.5" strokeWidth="0.5" strokeLinejoin="round">
-        <path d="M22.94 13.04 L23.87 13.15 L24.69 13.48 L25.57 13.59 L26.98 14.26 L28.09 15.07 L29.54 15.56 L31.06 16.04 L31.83 16.33 L32.39 16.63 L33.72 17.07 L34.61 18.04 L35.43 19.26 L36.02 20.19 L36.98 20.33 L35.69 22.48 L33.46 27.19 L31.46 29.33 L29.24 31.0 L27.2 33.22 L25.17 35.63 L22.76 37.48 L19.98 39.52 L18.09 40.81 L15.87 40.74 L13.87 41.56 L11.46 42.0 L11.02 33.41 L14.06 29.7 L17.39 26.0 L19.98 22.3 L21.46 19.7 L22.02 17.85 L22.2 16.0 L22.57 14.7 Z" />
-        <path d="M23.31 6.07 L24.06 6.0 L24.31 6.74 L24.43 7.48 L24.06 8.22 L23.31 8.52 L22.94 8.04 L22.76 7.3 Z" />
+        <path d="M25.81 6.0 L25.08 6.55 L24.15 6.0 L24.03 8.27 L24.71 8.95 L23.29 9.32 L22.19 13.74 L23.6 16.08 L26.06 18.23 L24.83 18.17 L24.46 18.72 L23.48 16.63 L21.45 23.39 L11.25 26.71 L11.0 28.19 L14.75 34.89 L16.41 34.64 L17.95 33.6 L21.7 33.54 L22.74 30.83 L25.75 30.46 L27.47 27.51 L30.67 26.78 L30.05 24.32 L31.04 21.49 L32.08 21.0 L32.14 21.8 L32.94 21.61 L37.0 15.22 L37.0 14.24 L35.83 14.17 L33.5 10.79 L27.84 9.44 Z" />
       </g>
-      <circle cx="31.83" cy="16.33" r="1.7" fill={`url(#${id}au)`} />
+      <circle cx="32.87" cy="9.07" r="1.7" fill={`url(#${id}au)`} />
     </svg>
   );
 }

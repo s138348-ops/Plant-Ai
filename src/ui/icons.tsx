@@ -32,6 +32,10 @@ const ICONS: Record<string, ReactNode> = {
   check: P('M5 12.5l4.5 4.5L19 7.5'),
   chat: <>{P('M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z')}{P('M8 9h.01M12 9h.01M16 9h.01')}</>,
   spark: P('M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6'),
+  sun: <><circle cx="12" cy="12" r="4.3" />{P('M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7')}</>,
+  moon: P('M20 14.2A8.5 8.5 0 1 1 9.8 4a6.7 6.7 0 0 0 10.2 10.2z'),
+  auto: <><circle cx="12" cy="12" r="8.5" />{P('M12 3.5v17')}<path d="M12 3.5A8.5 8.5 0 0 1 12 20.5z" fill="currentColor" stroke="none" /></>,
+  globe: <><circle cx="12" cy="12" r="8.5" />{P('M3.5 12h17M12 3.5c2.6 2.3 4 5.3 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.3-4-8.5s1.4-6.2 4-8.5z')}</>,
 };
 
 export function Icon({ name, size = 20, className }: { name: PageId | keyof typeof ICONS; size?: number; className?: string }) {
