@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { t } from './lib/i18n';
 import { useApp, type PageId } from './state';
+import { showcaseAmmonia } from './data/showcase';
 import { ErrorBoundary, Spinner } from './ui/components';
 import { LogoLockup, LogoMark } from './ui/Logo';
 import { Icon } from './ui/icons';
@@ -40,7 +41,7 @@ export { NAV } from './nav';
 const TABS = ['home', 'dashboard', 'financial', 'reports'] as const;
 
 export default function App() {
-  const { page, go, spec, analysis, analysisError, lang, setLang, theme, setTheme, ai, saved, stale } = useApp();
+  const { page, go, spec, setSpec, analysis, analysisError, lang, setLang, theme, setTheme, ai, saved, stale } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const item = itemOf(page);
   const blocked = item.needsProject && (!spec || !analysis);
@@ -54,6 +55,12 @@ export default function App() {
     setMobileOpen(false);
     if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
     else document.querySelector('.content')?.scrollTo({ top: 0 });
+  };
+  // Every section is reachable: opening one that needs a project while none is loaded
+  // drops in the green-ammonia demo first, so no tab is ever a dead end.
+  const openGuarded = (id: typeof page, anchor?: string) => {
+    if (itemOf(id).needsProject && !spec) setSpec(showcaseAmmonia());
+    open(id, anchor);
   };
   return (
     <div className={`app${mobileOpen ? ' mobile-open' : ''}`}>
@@ -98,14 +105,12 @@ export default function App() {
                 <button
                   key={it.id}
                   className={shown === it.id ? 'active' : ''}
-                  disabled={it.needsProject && !spec}
-                  title={it.needsProject && !spec ? 'Create or open a project first' : t(it.label)}
+                  title={it.needsProject && !spec ? `${t(it.label)} — opens the demo project` : t(it.label)}
                   aria-current={shown === it.id ? 'page' : undefined}
-                  onClick={() => open(it.id)}
+                  onClick={() => openGuarded(it.id)}
                 >
                   <span className="nav-tile"><Icon name={it.id} size={16} /></span>
                   <span className="nav-label">{t(it.label)}</span>
-                  {it.needsProject && !spec && <Icon name="lock" size={13} className="nav-lock" />}
                 </button>
               ))}
             </div>
@@ -126,12 +131,11 @@ export default function App() {
           </button>
           <nav className="rail hide-mobile" aria-label="Sections">
             {NAV.map((g) => {
-              const first = g.items.find((it) => !(it.needsProject && !spec));
+              const target = g.items.find((it) => !(it.needsProject && !spec)) ?? g.items[0];
               const on = group?.group === g.group;
               return (
-                <button key={g.group} className={on ? 'on' : ''} disabled={!first} title={t(g.hint)} aria-current={on ? 'true' : undefined} onClick={() => first && open(first.id)}>
+                <button key={g.group} className={on ? 'on' : ''} title={t(g.hint)} aria-current={on ? 'true' : undefined} onClick={() => openGuarded(target.id)}>
                   {t(g.group)}
-                  {!first && <Icon name="lock" size={12} className="nav-lock" />}
                 </button>
               );
             })}
@@ -169,7 +173,7 @@ export default function App() {
         <div className="subnav hide-mobile">
           <div className="subnav-items" role="tablist" aria-label={group ? t(group.group) : undefined}>
             {group?.items.map((it) => (
-              <button key={it.id} role="tab" aria-selected={shown === it.id} className={shown === it.id ? 'on' : ''} disabled={it.needsProject && !spec} onClick={() => open(it.id)}>
+              <button key={it.id} role="tab" aria-selected={shown === it.id} className={shown === it.id ? 'on' : ''} title={it.needsProject && !spec ? `${t(it.label)} — opens the demo project` : t(it.label)} onClick={() => openGuarded(it.id)}>
                 <Icon name={it.id} size={15} />
                 <span>{t(it.label)}</span>
               </button>
@@ -211,9 +215,8 @@ export default function App() {
         </div>
         <nav className="tabbar show-mobile" aria-label="Quick navigation">
           {TABS.map((id) => {
-            const it = itemOf(id);
             return (
-              <button key={id} className={shown === id ? 'on' : ''} disabled={it.needsProject && !spec} onClick={() => open(id)}>
+              <button key={id} className={shown === id ? 'on' : ''} onClick={() => openGuarded(id)}>
                 <Icon name={id} size={21} />
                 <span>{t({ home: 'Home', dashboard: 'Result', financial: 'Money', reports: 'Report' }[id])}</span>
               </button>

@@ -1,5 +1,5 @@
 {
-  "dbVersion": "2026.12.09",
+  "dbVersion": "2026.12.10",
   "sources": [
     {
       "id": "deloitte2026",
@@ -1383,6 +1383,39 @@
       "kind": "news",
       "retrievedInBuild": true,
       "notes": "Same ODPP Rumais/Barka project: capacity of up to 30,000 t/yr during the initial stage, rising to 80,000 t/yr in the final stage."
+    },
+    {
+      "id": "zawya_manah_2024",
+      "title": "Oman inaugurates largest solar power project with 1,000 MW capacity (Manah I & II)",
+      "publisher": "Zawya",
+      "url": "https://www.zawya.com/en/projects/utilities/oman-inaugurates-largest-solar-power-project-with-1-000-mw-capacity-c7dexjne",
+      "published": "2024",
+      "retrieved": "2026-12-07",
+      "kind": "news",
+      "retrievedInBuild": true,
+      "notes": "Manah I and Manah II solar IPPs, combined 1,000 MW, Ad Dakhiliyah; over 2 million panels on 14.5 million m2."
+    },
+    {
+      "id": "observer_manah_2023",
+      "title": "Oman's power procurement entity rebrands as Nama (Manah I & II ~USD 800 M / 1,000 MW)",
+      "publisher": "Oman Observer",
+      "url": "https://www.omanobserver.om/ampArticle/1137427",
+      "published": "2023-05",
+      "retrieved": "2026-12-07",
+      "kind": "news",
+      "retrievedInBuild": true,
+      "notes": "Total investment in the Manah solar scheme (Manah I + Manah II, each 500 MW) about USD 800 million per Nama PWP; Manah I alone cited at USD 542 M by Kowepo."
+    },
+    {
+      "id": "observer_aseelah_2017",
+      "title": "South Korea firm to build $200m Sharqiyah desalination project (Al Aseelah IWP)",
+      "publisher": "Oman Observer",
+      "url": "https://www.omanobserver.om/article/51840/1003/south-korea-firm-to-build-200m-sharqiyah-desalination-project",
+      "published": "2017",
+      "retrieved": "2026-12-07",
+      "kind": "news",
+      "retrievedInBuild": true,
+      "notes": "Al Aseelah IWP, South Al Sharqiyah: estimated USD 203 million scheme cost; contracted capacity 80,000 m3/day (17 MIGD)."
     }
   ]
 }

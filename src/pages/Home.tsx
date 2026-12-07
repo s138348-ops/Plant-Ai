@@ -200,7 +200,7 @@ export default function Home() {
               <Icon name="validation" size={22} />
               <span>
                 <b>Checked against {VALIDATION_CASES.length} real projects</b>
-                <span className="small muted"> Omani plants (Ibri II solar, Barka 5 desalination, Sohar and Salalah flour mills, PDO oil), Ma’aden and Coromandel acid plants, a Sulphur 80 WDG plant and published benchmarks – each run live and compared with the published figure, and saved under Saved projects.</span>
+                <span className="small muted"> Real Omani (and regional) plants – Ibri II and Manah solar, Barka 5 and Al Aseelah desalination, A’Saffa poultry, the Simak Duqm cannery, Mazoon dairy, the Rumais dates plant and more – each run live at the project’s own capacity and compared with its published figure, and saved under Saved projects.</span>
               </span>
               <span className="val-strip-go">See results →</span>
             </button>
