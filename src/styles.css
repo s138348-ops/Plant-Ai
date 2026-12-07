@@ -1302,7 +1302,7 @@ table.t tbody tr:hover td { background: var(--panel-2); }
    ===================================================================== */
 :root {
   --bg: #eef2f1; --panel: #ffffff; --panel-2: #e9eeed; --border: #dde5e3; --border-strong: #c2d0cd;
-  --text: #0f201e; --text-2: #39524e; --muted: #6a827d;
+  --text: #0f201e; --text-2: #39524e; --muted: #536862;
   --accent: #0f766e; --accent-strong: #0b5a53; --accent-2: #d6ece9; --accent-text: #ffffff;
   --sun: #cf8a1e; --sun-soft: #fbeecd;
   --good: #15803d; --good-bg: #e2f3e8; --warn: #a16207; --warn-bg: #fbf0d6; --bad: #be123c; --bad-bg: #fbe2e8;
@@ -1546,4 +1546,41 @@ table.t th { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px;
 @media (max-width: 980px) {
   .hero-trust { grid-template-columns: 1fr; margin-top: 18px; }
   .hero-trust li { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 12px 12px 10px; }
+}
+
+/* ---- assistant avatar fab: replaces the text pill with a round, animated avatar button ---- */
+.chat-fab {
+  width: 58px; height: 58px; padding: 0 !important; border-radius: 50%; border: none; background: transparent;
+  display: flex; align-items: center; justify-content: center; overflow: visible;
+  box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent), 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-fab:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 34px -10px color-mix(in srgb, var(--accent) 68%, transparent), 0 2px 8px rgba(0, 0, 0, 0.2); }
+.chat-fab .assistant-avatar { display: block; width: 48px; height: 48px; }
+.chat-fab-close {
+  width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: var(--accent-text); font-size: 18px; font-weight: 700;
+}
+.chat-fab-bubble {
+  position: fixed; inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: 7px 15px; font-size: 13px; font-weight: 650; white-space: nowrap; box-shadow: var(--shadow-lg);
+  animation: chatBubbleFloat 3.6s ease-in-out infinite;
+}
+.chat-fab-bubble::after {
+  content: ''; position: absolute; bottom: -5px; inset-inline-end: 20px; width: 10px; height: 10px; background: var(--panel);
+  border-inline-end: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); transform: rotate(45deg);
+}
+@keyframes chatBubbleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.aa-bob { animation: aaBob 4.5s ease-in-out infinite; transform-origin: 32px 40px; }
+@keyframes aaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+.aa-eyes { animation: aaBlink 4.8s ease-in-out infinite; transform-origin: 32px 27.5px; }
+@keyframes aaBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .aa-bob, .aa-eyes, .chat-fab-bubble { animation: none; } }
+
+@media (max-width: 760px) {
+  .chat-fab { padding: 0 !important; }
+  .chat-fab-bubble { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); font-size: 12.5px; padding: 6px 13px; }
 }

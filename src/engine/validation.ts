@@ -133,6 +133,55 @@ export const VALIDATION_CASES: ValidationCase[] = [
       { label: 'Liquefaction plant cost per tonne/yr', unit: 'USD/tpa', published: 1050, publishedText: 'Greenfield lean-gas LNG ≈ USD 1,050 per t/yr (OIES NG 137, 2018)', platform: (a) => a.result.kpis.fci / usd() / a.result.inputs.capacity, band: 0.3, why: 'Costs differ by site and scope (jetty, storage, upstream gas treatment).' },
     ],
   },
+  {
+    id: 'asaffa_poultry', title: 'A’Saffa Foods poultry expansion', kind: 'Real plant', where: 'Thumrait, Dhofar, Oman', year: '2017–2018', sources: ['zawya_asaffa_2017'],
+    templateId: 'poultry_plant', locationId: 'raysut_ic', capacity: 40000, capacityText: '40,000 t/yr dressed chicken after the 2017–18 expansion',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'USD M', published: 116.9, publishedText: 'RO 45 M (USD 116.9 M) expansion: 10 farms, hatchery, feed mill and processing plant (Zawya, 2017)', platform: (a) => a.result.kpis.fci / usd() / 1e6, band: 0.3, why: 'A close match: the published figure bundles ten dispersed broiler farms, a hatchery and a feed mill at 2017 prices, while the platform prices one integrated plant at today’s Gulf construction costs, so a modest premium either way is unsurprising.' },
+    ],
+  },
+  {
+    id: 'nile_pet_egypt', title: 'Nile Recycling PET plant', kind: 'Real plant', where: 'Ain Sokhna, Suez Canal Economic Zone, Egypt', year: '2024–2026', sources: ['zawya_nile_pet_2024'],
+    templateId: 'pet_recycling', locationId: 'sohar_fz', capacity: 22000, capacityText: '22,000 t/yr PET recycling capacity',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'USD M', published: 20, publishedText: 'USD 20 M initial investment, Sokhna Industrial Zone (Zawya, Nov 2024)', platform: (a) => a.result.kpis.fci / usd() / 1e6, band: 0.3, why: 'A close match: the published figure is PET intake capacity, while the platform models clean-flake output (a smaller line for the same nominal tonnage), which roughly offsets Egypt’s lower construction and labour costs against the platform’s Gulf cost basis.' },
+    ],
+  },
+  {
+    id: 'hongtong_duqm', title: 'Hongtong Duqm reinforced PE pipe factory', kind: 'Real plant', where: 'Duqm SEZ, Oman', year: '2017–2019', sources: ['observer_hongtong_groundbreak_2021', 'observer_hongtong_launch_2019'],
+    templateId: 'hdpe_pipe', locationId: 'duqm', capacity: 20000, capacityText: '20,000 t/yr (platform default) – reported scale is ≈1,200 km/yr of reinforced thermoplastic pipe, a length unit the platform cannot convert to tonnes without the pipe diameters produced',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'USD M', published: 6, publishedText: '“A modest $6 million” initial investment, Oman’s first such factory (Oman Observer)', platform: (a) => a.result.kpis.fci / usd() / 1e6, band: 0.4, why: 'The published capacity is a pipe length per year, not a tonnage, so this case runs at the platform’s default scale rather than a matched one – the comparison is only indicative. As the first mover in Duqm, the plant also used lower-cost imported Chinese equipment that a from-new Gulf estimate does not fully replicate.' },
+    ],
+  },
+  {
+    id: 'mazoon_dairy', title: 'Mazoon Dairy central processing plant', kind: 'Real plant', where: 'Al Buraimi, Oman', year: '2018 contract; 2026 capacity', sources: ['observer_mazoon_ro25m_2018', 'observer_mazoon_2026'],
+    templateId: 'dairy_plant', locationId: 'buraimi', capacity: Math.round((650_000 * 330) / 1000), capacityText: '650,000 L/day across 12 lines ≈ 214,500 kL/yr (actual, 2026)',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'OMR M', published: 25, publishedText: 'RO 25 M awarded for the processing plant, milk reception centres, offices and a plastics facility (Oman Observer, Mar 2018)', platform: (a) => a.result.kpis.fci / 1e6, band: 0.35, why: 'The platform estimates a fully-loaded, Gulf-priced installed cost (engineering, installation, contingency and owner’s costs); the published RO 25 M is the sum of three 2018 equipment/construction contracts (ARTAT, Al Adrak and Tetra Pak) and likely excludes land and broader site works that an “installed cost” estimate carries. The contract was also sized for up to 1,000,000 L/day, well above the 650,000 L/day it actually runs today, so it may simply have been a cheaper year to build in.' },
+    ],
+  },
+  {
+    id: 'simak_fish', title: 'Simak fish canning & value-added complex', kind: 'Real plant', where: 'Duqm SEZ, Oman', year: '2022–2024', sources: ['seafoodsource_simak_2024', 'observer_simak_investment_2025', 'undercurrentnews_simak_2024'],
+    templateId: 'fish_processing', locationId: 'duqm', capacity: 27000, capacityText: '27,000 t/yr finished product (100 M cans/yr)',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'USD M', published: 67.5, publishedText: 'OMR 26 M (USD 67.5 M), Oman Investment Authority / Fisheries Development Oman (SeafoodSource, Oman Observer)', platform: (a) => a.result.kpis.fci / usd() / 1e6, band: 0.25, why: 'The published cost includes fish-oil and animal-feed byproduct lines and an 85,000 m² purpose-built site next to a dedicated fishing port, beyond the core canning line the platform prices.' },
+    ],
+  },
+  {
+    id: 'suwaiq_greenhouse', title: 'Greenhouse farm, Al Suwaiq', kind: 'Real plant', where: 'Al Suwaiq, North Batinah, Oman', year: '2021', sources: ['observer_suwaiq_greenhouse_2021'],
+    templateId: 'greenhouse', locationId: 'khazaen', capacity: 1200, capacityText: '1,200 t/yr of fruits and vegetables, 50 fedans',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'OMR M', published: 0.28, publishedText: 'RO 280,000 greenhouse farm project (Oman Observer, Dec 2021)', platform: (a) => a.result.kpis.fci / 1e6, band: 0.4, why: 'This is a basic, open-style shade/net greenhouse on leased agricultural land; the platform prices a climate-controlled, high-tech hydroponic greenhouse at roughly USD 120/m², so a large gap (platform higher) is expected and does not indicate an error.' },
+    ],
+  },
+  {
+    id: 'odpp_rumais_dates', title: 'Oman Dates Production & Packing Co. plant, Rumais', kind: 'Real plant', where: 'Rumais, Barka, Oman', year: '2019', sources: ['observer_odpp_rumais_2019', 'pressreader_odpp_rumais_2019'],
+    templateId: 'date_processing', locationId: 'khazaen', capacity: 30000, capacityText: '30,000 t/yr dates, initial stage (100,000 m² site, Rumais)',
+    metrics: [
+      { label: 'Capital expenditure', unit: 'OMR M', published: 28, publishedText: 'RO 28 M first phase (Oman Observer, Sep 2019), paired with the initial-stage capacity of up to 30,000 t/yr reported for the same project (PressReader/Muscat Daily, Dec 2019)', platform: (a) => a.result.kpis.fci / 1e6, band: 0.3, why: 'The complex also includes six collecting centres across different governorates beyond the single processing site the platform prices.' },
+    ],
+  },
 ];
 
 export interface CaseResult {

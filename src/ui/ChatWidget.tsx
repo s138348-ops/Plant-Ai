@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { assistantSystem, assistantTools, searchDatabase } from '../ai/agents';
 import { ask } from '../ai/client';
 import { useApp } from '../state';
+import AssistantAvatar from './AssistantAvatar';
 import { Spinner } from './components';
 
 interface Msg { role: 'user' | 'assistant' | 'tool'; content: string }
@@ -163,8 +164,9 @@ export default function ChatWidget() {
           </footer>
         </div>
       )}
-      <button className="btn primary chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {open ? 'Close assistant' : '💬 Ask the assistant'}
+      {!open && <div className="chat-fab-bubble" aria-hidden="true">Ask me for help</div>}
+      <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close assistant' : 'Ask me for help'}>
+        {open ? <span className="chat-fab-close">✕</span> : <AssistantAvatar size={48} />}
       </button>
     </>
   );

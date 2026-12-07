@@ -20,6 +20,13 @@ const expected: Record<string, string[]> = {
   salalah_mills: ['explained'],
   pdo_uoc: ['match'],
   lng_oies: ['match'],
+  asaffa_poultry: ['match'],
+  nile_pet_egypt: ['match'],
+  hongtong_duqm: ['explained'],
+  mazoon_dairy: ['explained'],
+  simak_fish: ['explained'],
+  suwaiq_greenhouse: ['explained'],
+  odpp_rumais_dates: ['explained'],
 };
 
 describe('validation against published cases', () => {

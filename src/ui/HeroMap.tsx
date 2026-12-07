@@ -1,18 +1,20 @@
 // New hero visual for the "Mizan" identity: a stylised map of Oman with the
 // candidate investment locations as a connected node network. Purely decorative,
 // theme-aware through CSS variables; replaces the 3D plant render on the home hero.
-// The coastline below is built from the real geography – the long Gulf-of-Oman/Arabian-Sea
-// crescent plus the Musandam peninsula as a separate landmass to its north, cut off from
-// the mainland by the UAE – rather than a free-hand shape, so the silhouette reads as Oman.
+// The coastline below is digitised from real reference coordinates for named points along
+// Oman's coast and inland border (Sohar, Muscat, Qurayyat, Sur, Ras al Hadd – the Arabian
+// Peninsula's easternmost point – Duqm, Salalah, and the desert border back up to Musandam),
+// joined with straight segments rather than smoothed, so the distinctive eastward point at
+// Ras al Hadd and the long Dhofar tail stay sharp and the silhouette reads as Oman.
 const NODES: { id: string; name: string; x: number; y: number; tag: string }[] = [
-  { id: 'sohar', name: 'Sohar', x: 255, y: 117, tag: 'Free Zone' },
-  { id: 'muscat', name: 'Muscat', x: 327.6, y: 147, tag: 'Capital' },
-  { id: 'sur', name: 'Sur', x: 376, y: 188.2, tag: 'Coastal' },
-  { id: 'duqm', name: 'Duqm', x: 296.8, y: 305, tag: 'SEZ' },
-  { id: 'salalah', name: 'Salalah', x: 138.4, y: 410.2, tag: 'Free Zone' },
+  { id: 'sohar', name: 'Sohar', x: 260.6, y: 114.4, tag: 'Free Zone' },
+  { id: 'muscat', name: 'Muscat', x: 342.6, y: 144.8, tag: 'Capital' },
+  { id: 'sur', name: 'Sur', x: 397.4, y: 187.6, tag: 'Coastal' },
+  { id: 'duqm', name: 'Duqm', x: 308.6, y: 307.8, tag: 'SEZ' },
+  { id: 'salalah', name: 'Salalah', x: 133.5, y: 416.0, tag: 'Free Zone' },
 ];
-const HUB_X = 327.6;
-const HUB_Y = 147;
+const HUB_X = 342.6;
+const HUB_Y = 144.8;
 
 export default function HeroMap() {
   return (
@@ -37,19 +39,20 @@ export default function HeroMap() {
       </g>
 
       {/* Oman landmass: mainland crescent + the separate Musandam peninsula to the north,
-          simplified from real coastline reference points (not traced from any existing map) */}
+          traced from named coastline/border reference points (not copied from any existing
+          map artwork) and joined with straight segments to keep the silhouette's sharp points */}
       <path
         className="hm-coast"
         fill="url(#hmLand)"
-        d="M222.0 111.0 C228.2 108.7 240.3 111.3 255.0 117.0 C269.7 122.7 297.9 140.0 310.0 145.0 C322.1 150.0 321.0 145.3 327.6 147.0 C334.2 148.7 341.5 148.1 349.6 155.0 C357.7 161.9 369.0 182.2 376.0 188.2 C383.0 194.2 395.8 177.9 391.4 191.0 C387.0 204.1 365.4 248.0 349.6 267.0 C333.8 286.0 314.4 287.7 296.8 305.0 C279.2 322.3 266.0 353.3 244.0 371.0 C222.0 388.7 182.4 404.5 164.8 411.0 C147.2 417.5 148.7 407.9 138.4 410.2 C128.1 412.5 111.3 438.2 103.2 425.0 C95.1 411.8 77.5 366.7 90.0 331.0 C102.5 295.3 158.9 239.0 178.0 211.0 C197.1 183.0 197.8 176.3 204.4 163.0 C211.0 149.7 214.7 139.7 217.6 131.0 C220.5 122.3 215.8 113.3 222.0 111.0 Z
-           M234.3 35.0 C237.2 34.7 239.1 41.3 239.6 45.0 C240.1 48.7 240.0 54.3 237.4 57.0 C234.8 59.7 226.8 62.7 224.2 61.0 C221.6 59.3 220.3 51.3 222.0 47.0 C223.7 42.7 231.4 35.3 234.3 35.0 Z"
+        d="M226.2 108.2 L238.3 109.4 L249.0 113.1 L260.6 114.4 L279.0 121.8 L293.6 130.8 L312.5 136.2 L332.4 141.5 L342.6 144.8 L349.9 148.1 L367.3 153.0 L379.0 163.7 L389.6 177.3 L397.4 187.6 L410.0 189.3 L393.0 213.1 L363.9 265.4 L337.7 289.3 L308.6 307.8 L282.0 332.5 L255.3 359.2 L223.8 379.8 L187.4 402.4 L162.6 416.8 L133.5 416.0 L107.3 425.1 L75.8 430.0 L70.0 334.5 L109.8 293.4 L153.4 252.2 L187.4 211.1 L206.8 182.3 L214.1 161.7 L216.5 141.1 L221.3 126.7 Z
+           M231.0 30.8 L240.7 30.0 L244.1 38.2 L245.6 46.5 L240.7 54.7 L231.0 58.0 L226.2 52.6 L223.8 44.4 Z"
       />
 
       {/* topographic contour lines, inset from the same coastline */}
       <g className="hm-contour">
-        <path d="M226.7 134.2 L253.8 139.1 L313.3 163.7 L353.0 197.5 L365.6 199.8 L288.0 293.3 L179.8 380.2 L129.3 391.7 L190.6 216.2 L223.1 150.6" />
-        <path d="M232.5 162.6 L252.3 166.2 L295.8 184.2 L324.9 208.9 L334.1 210.6 L277.3 279.0 L198.1 342.6 L161.2 351.0 L206.1 222.6 L229.8 174.6" />
-        <path d="M237.7 188.4 L250.9 190.8 L279.9 202.8 L299.3 219.3 L305.4 220.4 L267.6 266.0 L214.8 308.4 L190.2 314.0 L220.1 228.4 L235.9 196.4" />
+        <path d="M232.0 130.3 L260.2 135.4 L327.4 160.3 L372.3 195.4 L382.7 196.8 L299.5 293.9 L179.8 383.3 L134.5 390.1 L103.9 315.8 L216.1 191.0 L227.9 145.4" />
+        <path d="M239.0 157.3 L259.6 161.0 L308.8 179.2 L341.7 204.9 L349.3 205.9 L288.4 277.0 L200.8 342.4 L167.7 347.4 L145.3 293.0 L227.4 201.7 L236.1 168.4" />
+        <path d="M245.4 181.8 L259.2 184.3 L292.0 196.4 L313.9 213.5 L318.9 214.2 L278.4 261.6 L220.0 305.2 L197.9 308.5 L182.9 272.3 L237.7 211.4 L243.5 189.2" />
       </g>
 
       {/* links from each location to the capital node */}

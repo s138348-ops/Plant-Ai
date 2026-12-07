@@ -2,9 +2,10 @@ import { useId } from 'react';
 
 /**
  * Platform mark: a simplified silhouette of Oman – the mainland crescent along the Gulf of
- * Oman and Arabian Sea, with Musandam as its own small landmass to the north – built from
- * real coastline reference points, with a gold dot marking the capital, Muscat.
- * Original artwork; it deliberately avoids national emblems.
+ * Oman and Arabian Sea, with its sharp eastward point near Sur/Ras al Hadd, and Musandam as
+ * its own small landmass to the north – digitised from real coastline/border reference
+ * points, with a gold dot marking the capital, Muscat. Original artwork; it deliberately
+ * avoids national emblems.
  */
 export function LogoMark({ size = 36, title }: { size?: number; title?: string }) {
   const id = useId().replace(/:/g, '');
@@ -26,11 +27,11 @@ export function LogoMark({ size = 36, title }: { size?: number; title?: string }
       </defs>
       <rect width="48" height="48" rx="13" fill={`url(#${id}bg)`} />
       <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.5" />
-      <g fill={`url(#${id}cy)`} stroke="#ffffff" strokeOpacity="0.5" strokeWidth="0.6" strokeLinejoin="round">
-        <path d="M17.46 13.63 C18.0 13.4 18.9 13.7 20.08 14.15 C21.2 14.6 23.5 16.2 24.44 16.59 C25.4 17.0 25.3 16.6 25.83 16.76 C26.4 16.9 26.9 16.9 27.57 17.46 C28.2 18.1 29.1 19.8 29.67 20.36 C30.2 20.9 31.2 19.5 30.89 20.6 C30.5 21.7 28.8 25.6 27.57 27.23 C26.3 28.9 24.8 29.0 23.39 30.54 C22.0 32.0 21.0 34.8 19.21 36.29 C17.5 37.8 14.3 39.2 12.93 39.78 C11.5 40.4 11.7 39.5 10.84 39.71 C10.0 39.9 8.7 42.1 8.05 41.0 C7.4 39.9 6.0 35.9 7.0 32.81 C8.0 29.7 12.5 24.8 13.97 22.34 C15.5 19.9 15.5 19.3 16.07 18.16 C16.6 17.0 16.9 16.1 17.11 15.37 C17.3 14.6 17.0 13.8 17.46 13.63 Z" />
-        <path d="M18.44 7.0 C18.7 7.0 18.8 7.5 18.86 7.87 C18.9 8.2 18.9 8.7 18.68 8.92 C18.5 9.2 17.8 9.4 17.64 9.27 C17.4 9.1 17.3 8.4 17.46 8.05 C17.6 7.7 18.2 7.0 18.44 7.0 Z" />
+      <g fill={`url(#${id}cy)`} stroke="#ffffff" strokeOpacity="0.5" strokeWidth="0.5" strokeLinejoin="round">
+        <path d="M22.94 13.04 L23.87 13.15 L24.69 13.48 L25.57 13.59 L26.98 14.26 L28.09 15.07 L29.54 15.56 L31.06 16.04 L31.83 16.33 L32.39 16.63 L33.72 17.07 L34.61 18.04 L35.43 19.26 L36.02 20.19 L36.98 20.33 L35.69 22.48 L33.46 27.19 L31.46 29.33 L29.24 31.0 L27.2 33.22 L25.17 35.63 L22.76 37.48 L19.98 39.52 L18.09 40.81 L15.87 40.74 L13.87 41.56 L11.46 42.0 L11.02 33.41 L14.06 29.7 L17.39 26.0 L19.98 22.3 L21.46 19.7 L22.02 17.85 L22.2 16.0 L22.57 14.7 Z" />
+        <path d="M23.31 6.07 L24.06 6.0 L24.31 6.74 L24.43 7.48 L24.06 8.22 L23.31 8.52 L22.94 8.04 L22.76 7.3 Z" />
       </g>
-      <circle cx="25.83" cy="16.76" r="1.9" fill={`url(#${id}au)`} />
+      <circle cx="31.83" cy="16.33" r="1.7" fill={`url(#${id}au)`} />
     </svg>
   );
 }
