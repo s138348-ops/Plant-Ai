@@ -35,7 +35,7 @@ export async function renderDocx(rep: { title: string; subtitle: string; meta: s
     }
   }
   const doc = new Document({
-    creator: 'Oman Feasibility Calculator',
+    creator: 'Oman Project Feasibility Calculator',
     title: rep.title,
     description: rep.subtitle,
     styles: { default: { document: { run: { font: 'Calibri' } } } },

@@ -21,7 +21,7 @@ export async function renderXlsx(spec: ProjectSpec, a: FullAnalysis): Promise<Bl
   const r = a.result;
   const b = a.built;
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Oman Feasibility Calculator';
+  wb.creator = 'Oman Project Feasibility Calculator';
   wb.created = new Date();
   wb.calcProperties.fullCalcOnLoad = true;
 
@@ -30,7 +30,7 @@ export async function renderXlsx(spec: ProjectSpec, a: FullAnalysis): Promise<Bl
   rd.columns = [{ width: 110 }];
   [
     `${spec.name} – preliminary techno-economic model`,
-    `Generated ${new Date().toISOString().slice(0, 10)} by the Oman Feasibility Calculator (database ${DB_VERSION}). Values in OMR, ex-VAT, nominal.`,
+    `Generated ${new Date().toISOString().slice(0, 10)} by the Oman Project Feasibility Calculator (database ${DB_VERSION}). Values in OMR, ex-VAT, nominal.`,
     'Blue cells are inputs. All other figures are Excel formulas linked to them (Inputs → CAPEX → OPEX → CashFlow).',
     'Tax depreciation and recoverable-VAT timing are exported from the engine as values (re-export after changing capital inputs if you need them exact).',
     'Corporate tax: holiday years and loss carry-forward are modelled with formulas; the amounts of losses that expire unused after 5 years are exported from the engine as constants inside the Losses b/f formulas.',

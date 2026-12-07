@@ -3,28 +3,28 @@ import { useApp } from '../state';
 import { Note, PageHead, Panel } from '../ui/components';
 
 const STEPS: { title: string; text: string }[] = [
-  { title: '1 · Describe the idea', text: 'One sentence is enough (“HDPE pipe factory in Sohar”). The platform recognises the industry and builds a complete first design: capacity, process, equipment, staffing, raw materials, utilities and a suitable Omani location.' },
-  { title: '2 · Check and complete the data', text: 'On the Home page every input is pre-filled and labelled with its source. Replace what you know better: your capacity, your staff and salaries, a supplier quotation, your selling price, your loan terms. Changed values are marked “Customer”.' },
-  { title: '3 · Read the verdict', text: 'The Executive dashboard gives one of five verdicts (highly feasible → not feasible) with the reasons, the result in plain language, and the KPIs: investment, profit, NPV, IRR, payback, break-even and risk.' },
-  { title: '4 · Understand the risk', text: 'Sensitivity & risk shows which inputs matter most (tornado), what happens in optimistic and pessimistic cases, and the probability of making money (Monte Carlo).' },
-  { title: '5 · Improve the project', text: 'AI recommendations quantify changes such as another location, a different capacity or an incentive, in OMR of NPV. Apply one with a click and the whole study recalculates.' },
-  { title: '6 · Download the study', text: 'Report generation produces a PDF, a Word report and an Excel workbook whose formulas recalculate the whole cash flow, so every number can be checked.' },
+  { title: '1 · Describe the idea', text: 'A single sentence will do — “HDPE pipe factory in Sohar” is plenty. The tool identifies the industry and puts together a first complete design on its own: capacity, process, equipment, staffing, raw materials, utilities and a fitting Omani location.' },
+  { title: '2 · Check and complete the data', text: 'Every field on the Home page arrives pre-filled, each one tagged with where its value came from. Overwrite anything you have better information on — capacity, staffing and salaries, a supplier quotation, your selling price, loan terms. Anything you change is then marked “Customer”.' },
+  { title: '3 · Read the verdict', text: 'The Executive dashboard settles on one of five verdicts, from highly feasible down to not feasible, and explains why in plain language alongside the key figures — investment, profit, NPV, IRR, payback, break-even and risk.' },
+  { title: '4 · Understand the risk', text: 'Sensitivity & risk ranks which inputs move the result most (a tornado chart), walks through optimistic and pessimistic cases, and estimates the odds of turning a profit with a Monte Carlo run.' },
+  { title: '5 · Improve the project', text: 'AI recommendations put a number on changes worth considering — a different location, a different capacity, an incentive — each expressed in OMR of NPV gained. One click applies a suggestion and reruns the whole study.' },
+  { title: '6 · Download the study', text: 'Report generation turns the study into a PDF, a Word document and an Excel workbook built with live formulas, so the whole cash flow — and every figure in it — can be checked independently.' },
 ];
 
 const METHOD: { title: string; text: string }[] = [
-  { title: 'Capital cost', text: 'Factorial (ratio) method on delivered equipment cost E with Peters, Timmerhaus & West factors; equipment scaled with the capacity exponent (six-tenths rule family); cross-checked against Lang factors. AACE Class 4–5 accuracy (−30% / +50%).' },
-  { title: 'Operating cost', text: 'Variable cost per unit from the material and energy balance × Omani tariffs; fixed cost from staffing, maintenance and insurance as % of FCI, rent and overheads. Presented in the Peters et al. total-product-cost format with typical-range checks.' },
-  { title: 'Cash flow & tax', text: 'Year-by-year nominal cash flow: revenue − OPEX − Omani corporate tax (15%, 3% for small companies, zone holidays, 5-year loss carry-forward, tax depreciation), − CAPEX − working capital + salvage. VAT and customs follow Omani rules.' },
-  { title: 'Profitability', text: 'NPV at WACC (or your MARR), IRR, ROI, simple and discounted payback, minimum selling price (NPV = 0), break-even capacity, DSCR for lenders.' },
-  { title: 'Risk', text: 'One-at-a-time sensitivity (tornado, spider), three scenarios, and a seeded Monte Carlo simulation with triangular distributions over each driver’s defensible range.' },
-  { title: 'Data', text: 'Omani tariffs, taxes, wages, incentives and land rents from official sources (APSR, Nama, OPAZ, SEZAD, NCSI, Tax Authority via Deloitte/PwC/EY summaries), each with its date. Engineering estimates are labelled as such.' },
+  { title: 'Capital cost', text: 'Built up from the delivered equipment cost E using the factorial (ratio) method and Peters, Timmerhaus & West factors; equipment is scaled by capacity with the six-tenths-rule family of exponents, and the total is cross-checked against Lang factors. This lands at AACE Class 4–5 accuracy (−30% / +50%).' },
+  { title: 'Operating cost', text: 'Variable cost per unit comes from the material and energy balance priced at Omani tariffs; fixed cost comes from staffing, maintenance and insurance set as a percentage of FCI, plus rent and overheads. Results are laid out in the Peters et al. total-product-cost format and checked against typical ranges.' },
+  { title: 'Cash flow & tax', text: 'Cash flow is built year by year in nominal terms: revenue, less OPEX, less Omani corporate tax (15%, or 3% for qualifying small companies, with zone holidays, a 5-year loss carry-forward and tax depreciation applied), less CAPEX and working capital, plus salvage value at the end. VAT and customs duty follow Omani rules throughout.' },
+  { title: 'Profitability', text: 'The study reports NPV at the WACC (or whatever MARR you set), IRR, ROI, simple and discounted payback, the minimum selling price at which NPV reaches zero, break-even capacity, and the DSCR lenders will want to see.' },
+  { title: 'Risk', text: 'Risk is explored by moving one input at a time (tornado and spider charts), by running three named scenarios, and by a reproducible Monte Carlo simulation that samples each uncertain driver from a triangular distribution over its defensible range.' },
+  { title: 'Data', text: 'Omani tariffs, taxes, wages, incentives and land rents are drawn from official sources — APSR, Nama, OPAZ, SEZAD, NCSI and the Tax Authority, the last via Deloitte/PwC/EY summaries — each dated at the point it was retrieved. Anything that is an engineering estimate rather than a cited figure is labelled as such.' },
 ];
 
 export default function Guide() {
   const { go, spec } = useApp();
   return (
     <div className="page">
-      <PageHead title="Guide & glossary" desc="How to use the platform, how it calculates, and what every economic term means – in plain language." />
+      <PageHead title="Guide & glossary" desc="A plain-language walkthrough of how to use the tool, how it works out its numbers, and what each economic term means." />
       <Panel title="How to use it">
         <div className="plain">
           {STEPS.map((s) => (
@@ -40,7 +40,7 @@ export default function Guide() {
           </button>
         </div>
       </Panel>
-      <Panel title="Glossary" sub="The terms used on the dashboard and in the reports">
+      <Panel title="Glossary" sub="Every term you will come across on the dashboard and in the reports">
         <div className="table-wrap">
           <table className="t">
             <thead>
@@ -64,7 +64,7 @@ export default function Guide() {
           </table>
         </div>
       </Panel>
-      <Panel title="How the platform calculates" sub="Methods follow standard plant-design economics texts (Peters, Timmerhaus & West; Turton et al.)">
+      <Panel title="How the platform calculates" sub="Built on the methods taught in standard plant-design economics texts (Peters, Timmerhaus & West; Turton et al.)">
         <div className="plain">
           {METHOD.map((s) => (
             <div key={s.title} className="plain-item info">
@@ -74,7 +74,7 @@ export default function Guide() {
           ))}
         </div>
       </Panel>
-      <Note tone="warn">This is preliminary decision support. It does not replace a bankable feasibility study, vendor quotations, a licensed engineering design or advice from the Tax Authority and the zone authority.</Note>
+      <Note tone="warn">Treat this as an early, preliminary read on the idea — not a substitute for a bankable feasibility study, real vendor quotations, a licensed engineering design, or advice from the Tax Authority and your zone authority.</Note>
     </div>
   );
 }

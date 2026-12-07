@@ -9,7 +9,7 @@ import { runModel } from '../engine/model';
 import { omr, pct, yrs } from '../lib/format';
 import { ask, askJson, webAnswer, type AiTool } from './client';
 
-export const AI_RULES = `You are the AI analyst inside the Oman Feasibility Calculator, a preliminary techno-economic assessment tool for projects in the Sultanate of Oman (currency OMR; 1 USD = 0.3845 OMR).
+export const AI_RULES = `You are the AI analyst inside the Oman Project Feasibility Calculator, a preliminary techno-economic assessment tool for projects in the Sultanate of Oman (currency OMR; 1 USD = 0.3845 OMR).
 Rules you must follow:
 - All money values are Omani rials (OMR) unless a field says USD.
 - Never invent a source, citation, regulation, URL or market price. When you estimate, say it is an estimate and give a plausible range.

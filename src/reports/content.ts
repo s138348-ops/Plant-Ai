@@ -199,7 +199,7 @@ export function buildReport(spec: ProjectSpec, a: FullAnalysis, o: ReportOptions
   return {
     title: `${spec.name}`,
     subtitle: `Preliminary techno-economic feasibility assessment – ${b.location.name}, Sultanate of Oman`,
-    meta: [`Prepared with the Oman Feasibility Calculator on ${new Date().toISOString().slice(0, 10)}`, `Database ${DB_VERSION} · values in OMR, ex-VAT, nominal`, 'Preliminary decision support – not an investment guarantee or approved engineering design.'],
+    meta: [`Prepared with the Oman Project Feasibility Calculator on ${new Date().toISOString().slice(0, 10)}`, `Database ${DB_VERSION} · values in OMR, ex-VAT, nominal`, 'Preliminary decision support – not an investment guarantee or approved engineering design.'],
     sections: S,
   };
 }

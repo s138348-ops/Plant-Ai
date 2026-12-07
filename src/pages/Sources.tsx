@@ -45,7 +45,7 @@ export default function Sources() {
           </table>
         </div>
       </Panel>
-      <ResearchBox title="Research engine" defaultQuery="Current APSR Cost Reflective Tariff for industrial electricity in Oman (baisa/kWh)" context="Oman Feasibility Calculator database verification" />
+      <ResearchBox title="Research engine" defaultQuery="Current APSR Cost Reflective Tariff for industrial electricity in Oman (baisa/kWh)" context="Oman Project Feasibility Calculator database verification" />
       <Panel title="Known data conflicts (require confirmation)">
         <ul className="small">
           <li>Zone corporate tax holidays: zone websites advertise up to 25–30 years (legacy regimes); RD 38/2025 (EY alert) sets 10 years for new enterprises. The engine uses 10 years.</li>

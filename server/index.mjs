@@ -378,5 +378,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Oman Feasibility Calculator server on http://localhost:${PORT}  (AI ${aiReady() ? `enabled: ${PROVIDER}, model ${MODEL_SHOWN}${PROVIDER === 'gemini' ? `, search model ${GEMINI_SEARCH_MODEL}` : ''}` : 'disabled: set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY'})`);
+  console.log(`Oman Project Feasibility Calculator server on http://localhost:${PORT}  (AI ${aiReady() ? `enabled: ${PROVIDER}, model ${MODEL_SHOWN}${PROVIDER === 'gemini' ? `, search model ${GEMINI_SEARCH_MODEL}` : ''}` : 'disabled: set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY'})`);
 });

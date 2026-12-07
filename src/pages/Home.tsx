@@ -1,7 +1,7 @@
 import { VALIDATION_CASES } from '../engine/validation';
 import { useState } from 'react';
 import { classifyIdea, type Classification } from '../ai/agents';
-import { DB_VERSION, LOCATIONS, SOURCES, allDatapoints } from '../data/db';
+import { DB_VERSION, LOCATIONS } from '../data/db';
 import HeroMap from '../ui/HeroMap';
 import { SHOWCASE_ID, showcaseAmmonia } from '../data/showcase';
 import { Icon } from '../ui/icons';
@@ -99,21 +99,32 @@ export default function Home() {
             <span className="eyebrow-icon"><Icon name="home" size={16} /></span>
             {t('Home & projects')}
           </div>
-          <h1>{t('Oman Feasibility Calculator')}</h1>
-          <p className="hero-lead">{t('AI techno-economic assessment')}</p>
-          <p className="hero-desc"><>Three steps: <b>1</b> describe your idea, <b>2</b> check and complete the project data (product, capacity, workforce, prices, financing – everything is pre-filled from cited Omani sources), <b>3</b> read the result in plain language with all the engineering-economics detail behind it. New to feasibility studies? Open the <a href="#" onClick={(e) => { e.preventDefault(); go('guide'); }}>guide & glossary</a> or ask the assistant (bottom-right).</></p>
+          <h1>{t('Oman Project Feasibility Calculator')}</h1>
+          <p className="hero-desc"><>Describe a business idea in a sentence and get back a complete first pass at its numbers: investment, running costs, revenue, tax and return – pre-filled from cited Omani data, then yours to adjust and read in plain language. First time here? Open the <a href="#" onClick={(e) => { e.preventDefault(); go('guide'); }}>guide & glossary</a> or ask the assistant (bottom-right).</></p>
           <div className="hero-cta">
             <button className="btn light" onClick={() => { const el = document.getElementById('idea'); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el?.focus(), 400); }}>Start your feasibility study</button>
             <button className="btn dark" onClick={() => go('validation')}>Checked against {VALIDATION_CASES.length} real projects</button>
           </div>
         </div>
         <span className="hero-render-note">Candidate locations across Oman · illustrative</span>
-        <dl className="hero-stats">
-          <div><dt>{allDatapoints().length}</dt><dd>{t('cited Omani datapoints')}</dd></div>
-          <div><dt>{SOURCES.length}</dt><dd>{t('sources')}</dd></div>
-          <div><dt>{LOCATIONS.length}</dt><dd>{t('locations')}</dd></div>
-          <div><dt>{TEMPLATES.length}</dt><dd>{t('industry archetypes')}</dd></div>
-        </dl>
+        <ul className="hero-trust">
+          <li>
+            <span className="hero-trust-icon"><Icon name="validation" size={18} /></span>
+            <span><b>Checked against real plants</b><small>Every archetype is run at a real project's own capacity and compared with its published cost or price, not tuned to match.</small></span>
+          </li>
+          <li>
+            <span className="hero-trust-icon"><Icon name="reports" size={18} /></span>
+            <span><b>Cross-checked in Excel</b><small>Each case is rebuilt with native spreadsheet formulas; the two engines agree on NPV to within a fraction of a rial.</small></span>
+          </li>
+          <li>
+            <span className="hero-trust-icon"><Icon name="sources" size={18} /></span>
+            <span><b>Every figure is sourced</b><small>Tariffs, taxes and costs link back to a dated, named source – official, market or textbook – never an unlabelled guess.</small></span>
+          </li>
+          <li>
+            <span className="hero-trust-icon"><Icon name="check" size={18} /></span>
+            <span><b>Honest about its limits</b><small>Capital costs are AACE Class 4–5 estimates (−30%/+50%): a screening tool, not a substitute for vendor quotations.</small></span>
+          </li>
+        </ul>
       </section>
 
 

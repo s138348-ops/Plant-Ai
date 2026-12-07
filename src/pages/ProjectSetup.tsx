@@ -181,10 +181,10 @@ export default function ProjectSetup() {
             Product: <b>{i.productName}</b> ({t.sector}). Market: {t.market === 'export' ? 'export through an Omani port' : t.market === 'domestic' ? 'Omani domestic market' : 'local customers'}. Price basis: {t.priceKind}.
           </div>
           <div className="sgrid">
-            {F('price', 'Selling price (ex-VAT)', `OMR/${i.unit}`, `What a customer pays per ${i.unit}, excluding VAT. Typical range ${t.priceRange[0]}–${t.priceRange[1]} OMR/${i.unit}. Use a real quotation or offtake offer if you have one.`, { step: 0.001 })}
-            {F('salesFraction', 'Share of production you can sell', '%', 'If the market cannot absorb your full output, the plant only produces what it can sell.', { frac: true, min: 0, max: 100 })}
-            {F('marketingPctRevenue', 'Selling & marketing cost', '% of sales', 'Commissions, advertising and sales staff as a share of revenue.', { frac: true, min: 0, max: 100 })}
-            {F('priceEscalation', 'Yearly price increase', '%/yr', 'Expected annual change in your selling price (Oman inflation was 1.0% in 2025; 2.6% projected for 2026).', { frac: true })}
+            {F('price', 'Selling price (ex-VAT)', `OMR/${i.unit}`, `What a buyer pays you per ${i.unit}, before VAT. This industry usually sells in the range ${t.priceRange[0]}–${t.priceRange[1]} OMR/${i.unit} — use an actual quotation or offtake offer if you already have one.`, { step: 0.001 })}
+            {F('salesFraction', 'Share of production you can sell', '%', 'When the market cannot take everything you could produce, the plant is modelled as making only what it can actually sell.', { frac: true, min: 0, max: 100 })}
+            {F('marketingPctRevenue', 'Selling & marketing cost', '% of sales', 'Sales commissions, advertising and sales-staff cost, shown as a share of revenue.', { frac: true, min: 0, max: 100 })}
+            {F('priceEscalation', 'Yearly price increase', '%/yr', 'How much your selling price is expected to move each year (Oman\'s inflation was 1.0% in 2025 and is projected at 2.6% for 2026).', { frac: true })}
           </div>
         </Step>
 
@@ -193,16 +193,16 @@ export default function ProjectSetup() {
             <Field
               label="Design capacity"
               unit={`${i.unit}/yr`}
-              help={`Maximum output per year at 100% load. ${spec.capacity === null ? 'Suggested starting size for this industry.' : 'Your value.'} Range for this archetype: ${full(t.capacityRange[0])}–${full(t.capacityRange[1])} ${i.unit}/yr.`}
+              help={`The most this plant can make in a year at full load. ${spec.capacity === null ? 'A typical starting size for this industry.' : 'The figure you set.'} This archetype usually falls between ${full(t.capacityRange[0])}–${full(t.capacityRange[1])} ${i.unit}/yr.`}
               value={i.capacity}
               prov={b.prov.capacity}
               changed={spec.capacity !== null}
               onCommit={(v) => update((s) => ({ ...s, capacity: Math.max(1, v) }))}
               onReset={() => update((s) => ({ ...s, capacity: null }))}
             />
-            <Field label="Operating days per year" unit="days" help="Days the plant runs. Continuous process plants run ≈ 330–350 days (the rest is planned shutdown)." value={days} changed={spec.overrides.operatingHours?.by === 'user'} onCommit={(v) => setOperation(Math.min(366, v), shifts)} onReset={() => clearOverride('operatingHours')} min={1} max={366} />
-            <Field label="Shifts per day (8 h each)" unit="shifts" help="3 shifts = 24-hour operation. More shifts need more operators." value={shifts} changed={spec.overrides.operatingHours?.by === 'user'} onCommit={(v) => setOperation(days, Math.min(3, Math.max(1, v)))} onReset={() => clearOverride('operatingHours')} min={1} max={3} step={1} />
-            {F('utilisation', 'Average capacity utilisation', '%', 'Real plants rarely run at 100%: breakdowns, maintenance and demand. 85–92% is typical once running.', { frac: true, min: 1, max: 100 })}
+            <Field label="Operating days per year" unit="days" help="How many days a year the plant is in operation. Continuous-process plants typically run about 330–350 days, with the remainder set aside for scheduled shutdown." value={days} changed={spec.overrides.operatingHours?.by === 'user'} onCommit={(v) => setOperation(Math.min(366, v), shifts)} onReset={() => clearOverride('operatingHours')} min={1} max={366} />
+            <Field label="Shifts per day (8 h each)" unit="shifts" help="Running 3 shifts means the plant never stops. Each extra shift calls for more operators." value={shifts} changed={spec.overrides.operatingHours?.by === 'user'} onCommit={(v) => setOperation(days, Math.min(3, Math.max(1, v)))} onReset={() => clearOverride('operatingHours')} min={1} max={3} step={1} />
+            {F('utilisation', 'Average capacity utilisation', '%', 'Very few plants hold 100% output once running, because of downtime, upkeep and demand swings. A steady-state figure of 85–92% is common.', { frac: true, min: 1, max: 100 })}
           </div>
           <div className="tiny muted" style={{ marginTop: 6 }}>
             Operating time {full(hours)} h/yr → production rate {perHour >= 1 ? full(perHour, 2) : perHour.toPrecision(3)} {i.unit}/h, {full(prod)} {i.unit} sold per year at steady state.
@@ -229,8 +229,8 @@ export default function ProjectSetup() {
             {b.location.zoneType} · {b.location.authority}. Tax holiday {i.taxHolidayYears} years · customs {i.customsExempt ? 'exempt' : 'payable'} · {b.location.gas ? 'gas available' : 'no gas network'} · {b.location.portKm} km to {b.location.port}.
           </div>
           <div className="sgrid" style={{ marginTop: 8 }}>
-            {F('landArea', 'Plot area', 'm²', 'Land needed for process units, storage, roads and buildings (see the Plant layout page).')}
-            {F('landRentPerM2', 'Land lease rate', 'OMR/m²/yr', 'Annual rent charged by the zone or estate operator.', { step: 0.01 })}
+            {F('landArea', 'Plot area', 'm²', 'The plot size needed to fit the process units, storage, internal roads and buildings together — see the Plant layout page for how it is divided up.')}
+            {F('landRentPerM2', 'Land lease rate', 'OMR/m²/yr', 'What the industrial zone or estate operator charges per square metre each year.', { step: 0.01 })}
           </div>
         </Step>
 
@@ -302,10 +302,10 @@ export default function ProjectSetup() {
           </div>
           {labour.some((l) => l.omani && l.count > 0 && l.monthlySalary < minWage) && <Note tone="bad">An Omani salary is below the legal minimum wage of OMR {minWage}/month.</Note>}
           <div className="sgrid" style={{ marginTop: 8 }}>
-            {F('socialOmani', 'Employer social insurance – Omani', '%', 'Employer contribution under the Social Protection Law (incl. job-security fund).', { frac: true })}
-            {F('labourEscalation', 'Yearly salary increase – Omani staff', '%/yr', 'Mandatory annual increment for Omanis in the private sector: 2–5% of basic by performance rating (MR 317/2025).', { frac: true })}
-            {F('expatOverhead', 'Expatriate overhead', '% of salary', 'Housing, flights, visas and end-of-service costs for expatriate staff.', { frac: true })}
-            {F('adminPctOfLabour', 'Plant overhead & administration', '% of labour', 'Offices, HR, IT, security and management overhead.', { frac: true })}
+            {F('socialOmani', 'Employer social insurance – Omani', '%', 'The share of an Omani employee’s pay the employer must contribute under the Social Protection Law, job-security fund included.', { frac: true })}
+            {F('labourEscalation', 'Yearly salary increase – Omani staff', '%/yr', 'The yearly pay rise private employers must give Omani staff — 2 to 5% of basic salary depending on their performance rating, as set by Ministerial Decision 317/2025.', { frac: true })}
+            {F('expatOverhead', 'Expatriate overhead', '% of salary', 'The added cost of employing non-Omani staff: housing, flights home, visas and end-of-service payments.', { frac: true })}
+            {F('adminPctOfLabour', 'Plant overhead & administration', '% of labour', 'Running costs for the business itself rather than the plant: offices, HR, IT, security and management.', { frac: true })}
           </div>
           <div className="tiny muted" style={{ marginTop: 6 }}>
             Salary context: Omani minimum wage OMR {minWage}/month. NCSI 2025: 42.4% of insured private-sector Omanis earn RO 325–400 basic and 66.5% earn below RO 600. Labour cost per {i.unit}: OMR {fmtPrice(prod > 0 ? labourAnnual(i) / prod : 0)}.
@@ -320,23 +320,23 @@ export default function ProjectSetup() {
         <Step n={5} title="Raw materials & utilities" sub="consumption per unit and Omani tariffs">
           <div className="sgrid">
             {i.rawMaterials.flatMap((rm, j) => [
-              F(`rawMaterials.${j}.price`, `${rm.name} – price`, `OMR/${rm.unit}`, 'Delivered price per unit, ex-VAT. Replace with a supplier quotation when available.', { prov: rm.prov, step: 0.001 }),
-              F(`rawMaterials.${j}.qtyPerUnit`, `${rm.name} – use`, `${rm.unit}/${i.unit}`, 'Consumption per unit of product (from the material balance, Technical page).', { prov: rm.prov, step: 0.001 }),
+              F(`rawMaterials.${j}.price`, `${rm.name} – price`, `OMR/${rm.unit}`, 'What you pay per unit once it has been delivered, before VAT. Swap this for an actual supplier quotation as soon as you have one.', { prov: rm.prov, step: 0.001 }),
+              F(`rawMaterials.${j}.qtyPerUnit`, `${rm.name} – use`, `${rm.unit}/${i.unit}`, 'How much of this input is used to make one unit of product, taken from the material balance on the Technical page.', { prov: rm.prov, step: 0.001 }),
             ])}
-            {F('electricityKwhPerUnit', 'Electricity use', `kWh/${i.unit}`, 'From the energy balance or your process simulation.', { step: 0.01 })}
-            {F('electricityPrice', 'Electricity price', 'OMR/kWh', <>Basis: {(b.prov.electricityPrice?.note ?? 'APSR tariff').replace(/\.$/, '')}. Grid reference: non-residential {val('elec.nonres').toFixed(3)} OMR/kWh (APSR 2025).</>, { step: 0.0001 })}
-            {i.waterM3PerUnit > 0 && F('waterM3PerUnit', 'Water use', `m³/${i.unit}`, 'Process and cooling make-up water.', { step: 0.001 })}
-            {i.waterM3PerUnit > 0 && F('waterPrice', 'Water price', 'OMR/m³', <>Basis: {(b.prov.waterPrice?.note ?? 'Nama tariff').replace(/\.$/, '')}. Network reference: Nama non-residential {val('water.nonres').toFixed(3)} OMR/m³.</>, { step: 0.001 })}
+            {F('electricityKwhPerUnit', 'Electricity use', `kWh/${i.unit}`, 'Electricity drawn per unit of product, taken from the energy balance or your own process simulation.', { step: 0.01 })}
+            {F('electricityPrice', 'Electricity price', 'OMR/kWh', <>Starting point: {(b.prov.electricityPrice?.note ?? 'APSR tariff').replace(/\.$/, '')}. For comparison, the general non-residential grid rate is {val('elec.nonres').toFixed(3)} OMR/kWh (APSR 2025).</>, { step: 0.0001 })}
+            {i.waterM3PerUnit > 0 && F('waterM3PerUnit', 'Water use', `m³/${i.unit}`, 'Water drawn for the process itself and for cooling make-up.', { step: 0.001 })}
+            {i.waterM3PerUnit > 0 && F('waterPrice', 'Water price', 'OMR/m³', <>Starting point: {(b.prov.waterPrice?.note ?? 'Nama tariff').replace(/\.$/, '')}. For comparison, Nama's general non-residential rate is {val('water.nonres').toFixed(3)} OMR/m³.</>, { step: 0.001 })}
             <GasPanel inline />
           </div>
         </Step>
 
         <Step n={6} title="Investment" sub="equipment and other capital costs">
           <div className="sgrid">
-            {!spec.equipmentEdit?.length && F('equipmentCost', 'Delivered equipment cost (E)', 'OMR', 'Purchased cost of the main equipment delivered to site. The rest of the plant cost is estimated from E with Peters et al. factors (Capital expenditure page). Enter a single total here, or itemise it in the equipment list below.')}
-            {!spec.equipmentEdit?.length && F('importedEquipmentShare', 'Imported equipment share', '%', 'Share bought from outside the GCC – customs duty applies unless the zone exempts it.', { frac: true })}
-            {F('sitePrep', 'Site preparation', 'OMR', 'Levelling, fencing, access roads (one-off).')}
-            {F('workingCapitalPct', 'Working capital', '% of FCI', 'Cash tied up in stock and receivables (Peters et al.: 10–20% for process plants).', { frac: true })}
+            {!spec.equipmentEdit?.length && F('equipmentCost', 'Delivered equipment cost (E)', 'OMR', 'What it costs to buy the main equipment and get it delivered to site. Every other cost in the plant is scaled from this figure using Peters et al. factors (see Capital expenditure). Enter one combined total here, or break it down piece by piece in the equipment list below.')}
+            {!spec.equipmentEdit?.length && F('importedEquipmentShare', 'Imported equipment share', '%', 'The portion of equipment sourced from outside the GCC. Customs duty applies to that portion unless your zone is exempt.', { frac: true })}
+            {F('sitePrep', 'Site preparation', 'OMR', 'One-off groundwork before construction begins: levelling the plot, fencing it and building access roads.')}
+            {F('workingCapitalPct', 'Working capital', '% of FCI', 'Cash held up in inventory and in money customers owe you. Peters et al. suggest 10–20% of FCI for process plants.', { frac: true })}
           </div>
           <details className="equip-details" open={!!spec.equipmentEdit?.length}>
             <summary><b>Equipment list</b> <span className="small muted">– {spec.equipmentEdit?.length ? `your list, ${spec.equipmentEdit.length} items` : 'itemise the equipment cost (optional)'}</span></summary>
@@ -349,30 +349,30 @@ export default function ProjectSetup() {
 
         <Step n={7} title="Construction & loan repayment schedule" sub={`${i.constructionYears} yr to build · ${i.graceYears} yr grace · ${i.loanTenor} yr to repay · ${i.lifetime} yr operation`} open>
           <div className="sgrid">
-            {F('constructionYears', 'Construction period', 'years', 'Years of design, procurement and construction before production starts. Capital is spent over these years on an S-curve. The default grows with the size of the investment (≥ OMR 20 M → 2 yr, ≥ OMR 150 M → 3 yr).', { min: 1, max: 6, step: 1 })}
-            <Field label="Grace period (interest only)" unit="years" help="Years after start-up when only interest is paid on the loan, before principal repayments begin. Interest during construction is paid yearly." value={i.graceYears} changed={spec.financing.grace !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, grace: Math.min(5, Math.max(0, Math.round(v))) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, grace: null } }))} min={0} max={5} step={1} />
-            <Field label="Loan repayment period" unit="years" help="Years of equal loan instalments (principal + interest) after the grace period." value={i.loanTenor} changed={spec.financing.tenor !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, tenor: Math.max(1, Math.round(v)) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, tenor: null } }))} min={1} max={25} step={1} />
-            <Field label="Operating life" unit="years" help="Years of operation analysed (economic life of the main equipment)." value={i.lifetime} changed={spec.lifetime !== null} onCommit={(v) => update((s) => ({ ...s, lifetime: Math.round(Math.min(40, Math.max(3, v))) }))} onReset={() => update((s) => ({ ...s, lifetime: null }))} min={3} max={40} step={1} />
+            {F('constructionYears', 'Construction period', 'years', 'How long design, procurement and building take before the plant starts producing. Capital goes out across these years on an S-shaped curve, and the suggested length grows with the size of the investment — 2 years from OMR 20 M, 3 years from OMR 150 M.', { min: 1, max: 6, step: 1 })}
+            <Field label="Grace period (interest only)" unit="years" help="How many years after start-up the loan sits interest-only, before you start repaying the principal. Interest built up during construction is settled each year." value={i.graceYears} changed={spec.financing.grace !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, grace: Math.min(5, Math.max(0, Math.round(v))) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, grace: null } }))} min={0} max={5} step={1} />
+            <Field label="Loan repayment period" unit="years" help="How many years of equal instalments — principal plus interest — it takes to clear the loan once the grace period is over." value={i.loanTenor} changed={spec.financing.tenor !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, tenor: Math.max(1, Math.round(v)) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, tenor: null } }))} min={1} max={25} step={1} />
+            <Field label="Operating life" unit="years" help="How many years of operation the analysis covers, matching the expected working life of the main equipment." value={i.lifetime} changed={spec.lifetime !== null} onCommit={(v) => update((s) => ({ ...s, lifetime: Math.round(Math.min(40, Math.max(3, v))) }))} onReset={() => update((s) => ({ ...s, lifetime: null }))} min={3} max={40} step={1} />
           </div>
           <ScheduleTimeline />
         </Step>
 
         <Step n={8} title="Financing & economic assumptions" sub="loan, required return, tax incentives">
           <div className="sgrid">
-            <Field label="Bank loan share" unit="%" frac help="Share of the investment financed by a bank loan; the rest is owners' equity." value={i.debtFraction} prov={b.prov.debtFraction} changed={spec.financing.debtFraction !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, debtFraction: Math.min(0.9, Math.max(0, v)) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, debtFraction: null } }))} />
-            {F('interestRate', 'Loan interest rate', '%/yr', 'Average Omani bank lending rate (NCSI) plus a project-risk spread.', { frac: true })}
-            {F('costOfEquity', "Owners' required return", '%/yr', 'Return the owners expect for the risk they take. Default from CAPM: CBO policy rate + β × Oman equity risk premium (Damodaran 2026) + small-project premium.', { frac: true })}
+            <Field label="Bank loan share" unit="%" frac help="The portion of the investment covered by a bank loan. The owners fund the rest as equity." value={i.debtFraction} prov={b.prov.debtFraction} changed={spec.financing.debtFraction !== null} onCommit={(v) => update((s) => ({ ...s, financing: { ...s.financing, debtFraction: Math.min(0.9, Math.max(0, v)) } }))} onReset={() => update((s) => ({ ...s, financing: { ...s.financing, debtFraction: null } }))} />
+            {F('interestRate', 'Loan interest rate', '%/yr', 'The typical Omani bank lending rate reported by NCSI, with an added margin for project risk.', { frac: true })}
+            {F('costOfEquity', "Owners' required return", '%/yr', 'What the owners expect to earn for the risk they are taking. The suggested figure is built from CAPM: the CBO policy rate, plus beta times Oman\'s equity risk premium (Damodaran 2026), plus an extra premium for a small project.', { frac: true })}
             <Field
               label="Discount rate (MARR)"
               unit="%/yr"
               frac
-              help={`Minimum acceptable rate of return used for NPV. Leave at the WACC (${pct(k.wacc)}) unless your investor sets a hurdle rate.`}
+              help={`The lowest return the project must clear for NPV to make sense. Keep it at the WACC (${pct(k.wacc)}) unless your investor has set their own hurdle rate.`}
               value={k.discountRate}
               changed={spec.overrides.discountRateOverride?.by === 'user'}
               onCommit={(v) => setOverride('discountRateOverride', v, 'user')}
               onReset={() => clearOverride('discountRateOverride')}
             />
-            {F('costEscalation', 'Yearly cost increase', '%/yr', 'General escalation of costs (CBO inflation outlook).', { frac: true })}
+            {F('costEscalation', 'Yearly cost increase', '%/yr', 'The general pace at which costs are expected to rise, based on the CBO\'s inflation outlook.', { frac: true })}
           </div>
           <div className="stack" style={{ marginTop: 10 }}>
             <label className="check">

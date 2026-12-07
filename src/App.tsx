@@ -63,7 +63,7 @@ export default function App() {
             <>
               <LogoMark size={40} />
               <div className="brand-text">
-                <div className="brand-name">{t('Oman Feasibility Calculator')}</div>
+                <div className="brand-name">{t('Oman Project Feasibility Calculator')}</div>
                 <div className="brand-sub">{t('AI techno-economic assessment')}</div>
               </div>
             </>
@@ -120,9 +120,9 @@ export default function App() {
             <Icon name="menu" />
           </button>
           <span className="show-mobile topbar-mark"><LogoMark size={30} /></span>
-          <button className="desk-brand hide-mobile" onClick={() => open('home')} aria-label={t('Oman Feasibility Calculator')}>
+          <button className="desk-brand hide-mobile" onClick={() => open('home')} aria-label={t('Oman Project Feasibility Calculator')}>
             <LogoMark size={34} />
-            <span className="desk-brand-name">{t('Oman Feasibility Calculator')}</span>
+            <span className="desk-brand-name">{t('Oman Project Feasibility Calculator')}</span>
           </button>
           <nav className="rail hide-mobile" aria-label="Sections">
             {NAV.map((g) => {
@@ -139,7 +139,7 @@ export default function App() {
           <div className="crumbs">
             {group && <span className="crumb-group hide-mobile">{t(group.group)}</span>}
             {group && <span className="crumb-sep hide-mobile">/</span>}
-            <span className="title">{spec ? spec.name : t('Oman Feasibility Calculator')}</span>
+            <span className="title">{spec ? spec.name : t('Oman Project Feasibility Calculator')}</span>
           </div>
           {spec && <span className="pill hide-mobile">{stale ? 'Recalculating…' : saved ? t('Saved') : 'Saving…'}</span>}
           <div className="spacer" />

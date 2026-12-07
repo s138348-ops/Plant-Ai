@@ -29,7 +29,7 @@ export async function renderPdf(rep: { title: string; subtitle: string; meta: st
   doc.setFontSize(10);
   rep.meta.forEach((m, k) => doc.text(pdfText(m), M, 270 + k * 16));
   doc.setFontSize(9);
-  doc.text('Oman Feasibility Calculator – SQU CHPE5412 Plant & Process Design', M, H - 40);
+  doc.text('Oman Project Feasibility Calculator – SQU CHPE5412 Plant & Process Design', M, H - 40);
 
   let y = 0;
   const newPage = () => {

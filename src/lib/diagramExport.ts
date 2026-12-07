@@ -110,7 +110,7 @@ export function drawioXml(nodes: DNode[], edges: DEdge[], title: string): string
     cells.push(`<mxCell id="${esc(e.id)}" value="${esc(e.label ?? '')}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=${c};${dash}endArrow=block;endFill=1;" edge="1" parent="1" source="${esc(e.from)}" target="${esc(e.to)}"><mxGeometry relative="1" as="geometry"/></mxCell>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="Oman Feasibility Calculator"><diagram name="${esc(title)}"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169"><root>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
+<mxfile host="Oman Project Feasibility Calculator"><diagram name="${esc(title)}"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169"><root>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
 }
 
 export async function exportDiagram(kind: 'svg' | 'png' | 'pdf' | 'drawio', nodes: DNode[], edges: DEdge[], title: string, base: string) {

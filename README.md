@@ -1,4 +1,4 @@
-# Oman Feasibility Calculator
+# Oman Project Feasibility Calculator
 
 > Team project. The platform was started by a teammate and is developed further by the team. This version applies the *Mizan* identity (cool teal-and-mist palette, all-sans type, rounded instrument panels, and a map-of-Oman location hero), expands the source register to 122 cited references, and adds `docs/AUDIT-2026-12.md` (independent audit) and `docs/REQUIREMENTS.md` (requirement coverage). Original source: https://github.com/omarruqaishi17-debug/oman-feasibility-platform
 

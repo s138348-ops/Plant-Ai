@@ -55,7 +55,7 @@ const AR: Record<string, string> = {
   Economics: 'الاقتصاد',
   Data: 'البيانات',
   Output: 'المخرجات',
-  'Oman Feasibility Calculator': 'حاسبة الجدوى العُمانية',
+  'Oman Project Feasibility Calculator': 'حاسبة جدوى المشاريع العُمانية',
   'AI techno-economic assessment': 'تقييم فني اقتصادي بالذكاء الاصطناعي',
   'New project': 'مشروع جديد',
   'Describe your business idea': 'صف فكرة مشروعك',
