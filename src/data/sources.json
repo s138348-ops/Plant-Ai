@@ -1,5 +1,5 @@
 {
- "dbVersion": "2026.12.07",
+ "dbVersion": "2026.12.08",
  "sources": [
   {
    "id": "deloitte2026",
@@ -1174,6 +1174,94 @@
    "kind": "news",
    "retrievedInBuild": false,
    "notes": "Headline reports a solar plant at the Barka 5 IWP (seen in search results; page not re-retrieved)."
+  },
+  {
+   "id": "pwc_tax_summaries_2026",
+   "title": "Oman – Corporate Tax Summary (rates, deductions, depreciation)",
+   "publisher": "PwC Worldwide Tax Summaries",
+   "url": "https://taxsummaries.pwc.com/oman",
+   "published": "2026",
+   "retrieved": "2026-12-07",
+   "kind": "recognized_advisor",
+   "retrievedInBuild": true,
+   "notes": "Headline CIT 15%, VAT 5%, 5-year loss carry-forward; depreciation: permanent buildings 4% (doubled to 8% for industrial use), machinery pool 15%."
+  },
+  {
+   "id": "irena_rpgc_2024",
+   "title": "Renewable Power Generation Costs in 2024",
+   "publisher": "IRENA",
+   "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+   "published": "2025-07",
+   "retrieved": "2026-12-07",
+   "kind": "institution",
+   "retrievedInBuild": true,
+   "notes": "Global weighted-average utility solar PV LCOE USD 0.043/kWh; total installed cost USD 691/kW (2024)."
+  },
+  {
+   "id": "dewa_hassyan_2023",
+   "title": "DEWA awards Hassyan SWRO IWP to ACWA Power at a record tariff",
+   "publisher": "DEWA / Arab News",
+   "url": "https://www.arabnews.pk/node/2357301",
+   "published": "2023-08",
+   "retrieved": "2026-12-07",
+   "kind": "news",
+   "retrievedInBuild": true,
+   "notes": "2023 re-tender award: USD 0.365/m3 for 180 MIGD (818,280 m3/day); USD 0.389/m3 for 120 MIGD. Supersedes the 2020 USD 0.277/m3 figure."
+  },
+  {
+   "id": "observer_cbo_repo_nov2026",
+   "title": "CBO raises repo rate to 4.5% (first hike since 2023)",
+   "publisher": "Oman Observer",
+   "url": "https://www.omanobserver.om/article/1196362/business/banking/cbo-raises-repo-rate-in-first-hike-since-2023",
+   "published": "2026-11",
+   "retrieved": "2026-12-07",
+   "kind": "news",
+   "retrievedInBuild": true,
+   "notes": "CBO repo rate 4.50% effective 17 Sep 2026; aligned to US upper bound + 50 bps."
+  },
+  {
+   "id": "ilo_minwage_222_2013",
+   "title": "Ministerial Order 222/2013 fixing the minimum wage for Omani private-sector workers",
+   "publisher": "ILO NATLEX",
+   "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=95440",
+   "published": "2013-07",
+   "retrieved": "2026-12-07",
+   "kind": "official",
+   "retrievedInBuild": true,
+   "notes": "OMR 325/month (OMR 225 basic + OMR 100 allowances); unchanged in 2026; applies to Omani nationals only."
+  },
+  {
+   "id": "spf_occ_injury_2026",
+   "title": "SPF Ministerial Decision 1/2026 – Work Injuries and Occupational Diseases (1% employer)",
+   "publisher": "Oman Observer / Social Protection Fund",
+   "url": "https://www.omanobserver.om/ampArticle/1183338",
+   "published": "2026-01",
+   "retrieved": "2026-12-07",
+   "kind": "official",
+   "retrievedInBuild": true,
+   "notes": "Employer pays 1% of insured wage for the Work Injuries & Occupational Diseases branch (Omani nationals); under Social Protection Law RD 52/2023."
+  },
+  {
+   "id": "eia_ng_oman",
+   "title": "Natural gas – Oman data series",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/dnav/ng/hist/n9103mu3m.htm",
+   "published": "2026",
+   "retrieved": "2026-12-07",
+   "kind": "institution",
+   "retrievedInBuild": false,
+   "notes": "Reference series for natural-gas price context; Omani domestic industrial gas is set per gas-allocation agreement, not a published tariff."
+  },
+  {
+   "id": "observer_igc_gas_reform_2026",
+   "title": "Oman weighing domestic gas pricing reform (IGC)",
+   "publisher": "Oman Observer",
+   "url": "https://www.omanobserver.om/article/1191575/business/energy/oman-weighing-domestic-gas-pricing-reform-igc",
+   "published": "2026-08",
+   "retrieved": "2026-12-07",
+   "kind": "news",
+   "retrievedInBuild": true,
+   "notes": "IGC is sole aggregator; competitive bidding now applies to large gas allocations; domestic gas valuation under review."
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Oman Feasibility Calculator
 
-> Team project. The platform was started by a teammate and is developed further by the team. This version adds the *Dune Ledger* layout (top navigation, arch-framed 3D view, sand-and-terracotta palette) and the audit notes in `docs/AUDIT-2026-12.md`. Original source: https://github.com/omarruqaishi17-debug/oman-feasibility-platform
+> Team project. The platform was started by a teammate and is developed further by the team. This version applies the *Mizan* identity (cool teal-and-mist palette, all-sans type, rounded instrument panels, and a map-of-Oman location hero), expands the source register to 122 cited references, and adds `docs/AUDIT-2026-12.md` (independent audit) and `docs/REQUIREMENTS.md` (requirement coverage). Original source: https://github.com/omarruqaishi17-debug/oman-feasibility-platform
 
 
 AI-assisted techno-economic feasibility and preliminary plant design for manufacturing and commercial projects in Oman (Sohar, Duqm, Salalah, Muscat, free zones and industrial estates).

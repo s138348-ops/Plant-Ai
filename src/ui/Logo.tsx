@@ -11,12 +11,12 @@ export function LogoMark({ size = 36, title }: { size?: number; title?: string }
     <svg width={size} height={size} viewBox="0 0 48 48" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title} className="logo-mark">
       <defs>
         <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#c0603a" />
-          <stop offset="1" stopColor="#6b2a14" />
+          <stop offset="0" stopColor="#0f766e" />
+          <stop offset="1" stopColor="#06302b" />
         </linearGradient>
         <linearGradient id={`${id}cy`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#e8b98a" />
-          <stop offset="1" stopColor="#fff1de" />
+          <stop offset="0" stopColor="#5eead4" />
+          <stop offset="1" stopColor="#d6fff4" />
         </linearGradient>
         <linearGradient id={`${id}au`} x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#f0a531" />

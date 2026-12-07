@@ -1,9 +1,8 @@
 import { VALIDATION_CASES } from '../engine/validation';
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { classifyIdea, type Classification } from '../ai/agents';
 import { DB_VERSION, LOCATIONS, SOURCES, allDatapoints } from '../data/db';
-import HeroScene from '../ui/HeroScene';
-const HeroPlant3D = lazy(() => import('../ui/HeroPlant3D'));
+import HeroMap from '../ui/HeroMap';
 import { SHOWCASE_ID, showcaseAmmonia } from '../data/showcase';
 import { Icon } from '../ui/icons';
 import { TEMPLATES, findTemplate } from '../data/templates';
@@ -94,7 +93,7 @@ export default function Home() {
   return (
     <div className="page">
       <section className={`hero${spec ? ' compact' : ''}`}>
-        <div className="hero-art"><Suspense fallback={<HeroScene />}><HeroPlant3D /></Suspense></div>
+        <div className="hero-art"><HeroMap /></div>
         <div className="hero-text">
           <div className="eyebrow on-dark">
             <span className="eyebrow-icon"><Icon name="home" size={16} /></span>
@@ -108,7 +107,7 @@ export default function Home() {
             <button className="btn dark" onClick={() => go('validation')}>Checked against {VALIDATION_CASES.length} real projects</button>
           </div>
         </div>
-        <span className="hero-render-note">Live 3D render · illustrative</span>
+        <span className="hero-render-note">Candidate locations across Oman · illustrative</span>
         <dl className="hero-stats">
           <div><dt>{allDatapoints().length}</dt><dd>{t('cited Omani datapoints')}</dd></div>
           <div><dt>{SOURCES.length}</dt><dd>{t('sources')}</dd></div>
