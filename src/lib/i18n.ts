@@ -105,6 +105,52 @@ const AR: Record<string, string> = {
   Send: 'إرسال',
 };
 
+// Distinct product vocabulary. Every navigation group, section tab and page title flows
+// through t(); relabelling here renames all of them at once, in both languages, without
+// touching page logic, page ids or the engine. Keys are the original internal strings.
+const RELABEL: Record<string, { en: string; ar: string }> = {
+  // top-level sections
+  Start: { en: 'Overview', ar: 'نظرة عامة' },
+  'Your result': { en: 'Decision', ar: 'القرار' },
+  Money: { en: 'Economics', ar: 'الجدوى المالية' },
+  'Market & location': { en: 'Market & site', ar: 'الطلب والموقع' },
+  'Plant design': { en: 'Engineering', ar: 'الهندسة' },
+  'Data & settings': { en: 'Data room', ar: 'مركز البيانات' },
+  // section hints
+  'Your idea and your projects': { en: 'Your idea and saved studies', ar: 'فكرتك ودراساتك المحفوظة' },
+  'Is the idea worth it?': { en: 'Is it worth building?', ar: 'هل يستحق التنفيذ؟' },
+  'Investment, costs, profit, tax, risk': { en: 'Capex, opex, returns, tax and risk', ar: 'رأس المال والتشغيل والعوائد والضريبة والمخاطر' },
+  'Customers, site and energy': { en: 'Demand, site and energy', ar: 'الطلب والموقع والطاقة' },
+  'Process, equipment and layout': { en: 'Process, equipment and site layout', ar: 'العملية والمعدات وتخطيط الموقع' },
+  'Cited Omani data and sources': { en: 'Cited Omani data and references', ar: 'بيانات عُمانية موثقة ومراجعها' },
+  // page / tab titles
+  'Home & projects': { en: 'Workspace', ar: 'مساحة العمل' },
+  'Guide & glossary': { en: 'Handbook', ar: 'الدليل' },
+  'Executive dashboard': { en: 'Decision dashboard', ar: 'لوحة القرار' },
+  'AI recommendations': { en: 'AI advisor', ar: 'المستشار الذكي' },
+  'AI project assistant': { en: 'Project assistant', ar: 'مساعد المشروع' },
+  'Report generation': { en: 'Reports & export', ar: 'التقارير والتصدير' },
+  'Capital expenditure': { en: 'Capital costs', ar: 'التكاليف الرأسمالية' },
+  'Operating expenditure': { en: 'Operating costs', ar: 'تكاليف التشغيل' },
+  'Financial analysis': { en: 'Cash flow & returns', ar: 'التدفق النقدي والعوائد' },
+  'Taxation & regulations': { en: 'Tax & compliance', ar: 'الضرائب والامتثال' },
+  'Sensitivity & risk': { en: 'Risk & sensitivity', ar: 'المخاطر والحساسية' },
+  'Market analysis': { en: 'Market demand', ar: 'الطلب في السوق' },
+  'Location comparison': { en: 'Site comparison', ar: 'مقارنة المواقع' },
+  'Renewable energy': { en: 'Clean energy', ar: 'الطاقة النظيفة' },
+  'Technical & engineering': { en: 'Process & equipment', ar: 'العملية والمعدات' },
+  'Process flow diagram': { en: 'Flow diagram', ar: 'مخطط التدفق' },
+  'Plant layout & area': { en: 'Site layout', ar: 'تخطيط الموقع' },
+  'Omani economic database': { en: 'Oman data library', ar: 'مكتبة بيانات عُمان' },
+  'Checked against real projects': { en: 'Real-project benchmarks', ar: 'معايير مشاريع حقيقية' },
+  'Sources & verification': { en: 'Sources & citations', ar: 'المصادر والاستشهادات' },
+  'Saved projects & comparison': { en: 'Saved studies', ar: 'الدراسات المحفوظة' },
+  Settings: { en: 'Preferences', ar: 'التفضيلات' },
+  // journey + mobile tab words
+  'Project data': { en: 'Inputs', ar: 'المدخلات' },
+  Result: { en: 'Decision', ar: 'القرار' },
+};
+
 let current: Lang = 'en';
 export function setLang(l: Lang) {
   current = l;
@@ -113,5 +159,7 @@ export function getLang(): Lang {
   return current;
 }
 export function t(s: string): string {
+  const r = RELABEL[s];
+  if (r) return current === 'ar' ? r.ar : r.en;
   return current === 'ar' ? AR[s] ?? s : s;
 }

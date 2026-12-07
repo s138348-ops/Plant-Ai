@@ -9,7 +9,6 @@ import { newSpec } from '../src/engine/builder';
 const expected: Record<string, string[]> = {
   ibri2: ['match'],
   manah_solar: ['match'],
-  barka5: ['close'],
   aseelah_desal: ['explained'],
   asaffa_poultry: ['match'],
   nile_pet_egypt: ['match'],

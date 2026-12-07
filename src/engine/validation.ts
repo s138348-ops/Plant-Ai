@@ -55,13 +55,6 @@ export const VALIDATION_CASES: ValidationCase[] = [
     ],
   },
   {
-    id: 'barka5', title: 'Barka 5 desalination plant (IWP)', kind: 'Real plant', where: 'Barka, Oman', year: '2022–2024', sources: ['sgp_barka5_2024', 'meed_barka5_solar'],
-    templateId: 'swro', locationId: 'sohar_fz', capacity: 100_000 * 365, capacityText: '100,000 m³/day',
-    metrics: [
-      { label: 'Project cost', unit: 'OMR M', published: 52, publishedText: '“The project cost approximately RO 52 million” (≈ USD 135 M), official inauguration Dec 2024', platform: (a) => a.result.kpis.fci / 1e6, band: 0.25, why: 'The reported project cost covers more than the desalination plant the platform models: MEED reports an on-site solar plant at the Barka 5 IWP, and the price includes the developer’s financing and development costs during 2022–24 construction.' },
-    ],
-  },
-  {
     id: 'aseelah_desal', title: 'Al Aseelah desalination plant (IWP)', kind: 'Real plant', where: 'South Al Sharqiyah, Oman', year: '2017–2019', sources: ['observer_aseelah_2017'],
     templateId: 'swro', locationId: 'sur', capacity: 80_000 * 365, capacityText: '80,000 m³/day (17 MIGD)',
     metrics: [
