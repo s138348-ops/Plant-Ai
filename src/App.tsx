@@ -120,6 +120,22 @@ export default function App() {
             <Icon name="menu" />
           </button>
           <span className="show-mobile topbar-mark"><LogoMark size={30} /></span>
+          <button className="desk-brand hide-mobile" onClick={() => open('home')} aria-label={t('Oman Feasibility Calculator')}>
+            <LogoMark size={34} />
+            <span className="desk-brand-name">{t('Oman Feasibility Calculator')}</span>
+          </button>
+          <nav className="rail hide-mobile" aria-label="Sections">
+            {NAV.map((g) => {
+              const first = g.items.find((it) => !(it.needsProject && !spec));
+              const on = group?.group === g.group;
+              return (
+                <button key={g.group} className={on ? 'on' : ''} disabled={!first} title={t(g.hint)} aria-current={on ? 'true' : undefined} onClick={() => first && open(first.id)}>
+                  {t(g.group)}
+                  {!first && <Icon name="lock" size={12} className="nav-lock" />}
+                </button>
+              );
+            })}
+          </nav>
           <div className="crumbs">
             {group && <span className="crumb-group hide-mobile">{t(group.group)}</span>}
             {group && <span className="crumb-sep hide-mobile">/</span>}
@@ -135,6 +151,25 @@ export default function App() {
           <Seg value={lang} onChange={setLang} options={[{ v: 'en', label: 'EN' }, { v: 'ar', label: 'ع' }]} />
           <Seg value={theme} onChange={setTheme} options={[{ v: 'light', label: '☀' }, { v: 'system', label: 'A' }, { v: 'dark', label: '☾' }]} />
         </header>
+        <div className="subnav hide-mobile">
+          <div className="subnav-items" role="tablist" aria-label={group ? t(group.group) : undefined}>
+            {group?.items.map((it) => (
+              <button key={it.id} role="tab" aria-selected={shown === it.id} className={shown === it.id ? 'on' : ''} disabled={it.needsProject && !spec} onClick={() => open(it.id)}>
+                <Icon name={it.id} size={15} />
+                <span>{t(it.label)}</span>
+              </button>
+            ))}
+          </div>
+          {spec && analysis ? (
+            <button className="proj-chip" onClick={() => open('dashboard')} title={spec.name}>
+              <span className={`verdict-dot ${decisionTone(analysis.decision.cls)}`} />
+              <span className="proj-chip-name">{spec.name}</span>
+              <span className="proj-chip-npv">NPV {omr(analysis.result.kpis.npv)} OMR</span>
+            </button>
+          ) : (
+            <button className="proj-chip empty" onClick={() => open('home')}>{t('Start with your idea')} →</button>
+          )}
+        </div>
         <div className="content" onClick={() => mobileOpen && setMobileOpen(false)}>
           {spec && analysis && step && (
             <ol className="journey" aria-label={t('Your path')}>
@@ -154,6 +189,10 @@ export default function App() {
               <Page />
             </Suspense>
           </ErrorBoundary>
+          <footer className="page-foot hide-mobile">
+            {t('Preliminary decision support – not an investment guarantee or approved engineering design.')}
+            {ai && <span className="page-foot-ai"> · {ai.mode === 'artifact' ? 'AI: Claude (viewer)' : ai.mode === 'server' ? (ai.provider === 'gemini' ? 'AI: Gemini (live)' : 'AI: Claude API') : 'Offline mode · cited data'}</span>}
+          </footer>
         </div>
         <nav className="tabbar show-mobile" aria-label="Quick navigation">
           {TABS.map((id) => {

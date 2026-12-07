@@ -100,7 +100,7 @@ export default function Technical() {
                   </tbody>
                 </table>
               </div>
-              {mb.massBasis && mb.closure !== null && <Note tone={Math.abs(mb.closure - 1) < 0.02 ? 'good' : 'warn'}>Mass balance closure (out / in, tonnes): {pct(mb.closure)}. Losses are computed by difference.</Note>}
+              {mb.massBasis && mb.closure !== null && <Note tone={Math.abs(mb.closure - 1) < 0.02 ? 'good' : 'warn'}>Mass balance: losses, moisture and rejects are computed by difference, so closure ({pct(mb.closure)}) holds by construction and is not an independent check. Compare the loss line with the typical yield of the process instead.</Note>}
               <div className="small">{tpl.materialBalanceNote}</div>
               <Calc title="Basis">
                 <Eq>{`Steady-state production P = capacity × utilisation × saleable share = ${qty(i.capacity)} × ${i.utilisation} × ${i.salesFraction} = ${qty(prod)} ${i.unit}/yr\nStream flow (per yr) = specific consumption × P;  per hour = per yr / ${mb.hoursAtLoad} h`}</Eq>
