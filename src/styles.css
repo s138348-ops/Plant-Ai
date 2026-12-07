@@ -1622,3 +1622,104 @@ table.t th { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px;
   .tc-lang span { display: none; }
   .tc-theme button { width: 24px; height: 24px; }
 }
+
+/* =====================================================================
+   Round 15 – "Desert Editorial" identity (chosen direction)
+   Warm sand/ivory ground, deep maroon + antique gold, Fraunces serif
+   display, generous whitespace, flat "paper sheet" cards with hairline
+   rules and a gold head-rule. This is the final layer, so its tokens win
+   the cascade and recolour every component that uses them; a handful of
+   component rules below reshape type, elevation and the hero. The engine,
+   the cited Omani data and all page markup are untouched.
+   ===================================================================== */
+:root {
+  --bg: #f4efe4; --panel: #fdfbf6; --panel-2: #efe7d7; --border: #e5dbc7; --border-strong: #ccbfa3;
+  --text: #2a211a; --text-2: #5b5042; --muted: #8c7e6b;
+  --accent: #7c2e3b; --accent-strong: #641f2b; --accent-2: #f3e5e2; --accent-text: #fdfbf6;
+  --sun: #b8862f; --sun-soft: #f6ecd3;
+  --good: #4f6b3c; --good-bg: #e9efdc; --warn: #8f6017; --warn-bg: #f7ecd4; --bad: #9c3a2f; --bad-bg: #f7e4df; --info: #6a4a8a; --info-bg: #efe8f3;
+  --glass: #fdfbf6; --glass-2: #efe7d7; --glass-border: #e5dbc7; --glass-hi: #ffffff;
+  --page-glow-1: rgba(184, 134, 47, 0.10); --page-glow-2: rgba(124, 46, 59, 0.05);
+  --side-bg: #3a1c22; --side-bg-2: #2b1419; --side-text: #ead9c6; --side-muted: #b89c87; --side-line: rgba(255, 255, 255, 0.09); --side-active: rgba(230, 193, 90, 0.16);
+  --hero-1: #241219; --hero-2: #5c2733;
+  --radius: 10px; --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.05), 0 10px 26px -18px rgba(60, 40, 20, 0.28);
+  --shadow-lg: 0 26px 60px -26px rgba(42, 20, 12, 0.42);
+  --display: 'Fraunces Variable', 'Fraunces', Georgia, 'IBM Plex Sans Arabic', serif;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #1b1410; --panel: #241b15; --panel-2: #2d2219; --border: #3c2d23; --border-strong: #513c2d;
+  --text: #f1e8d9; --text-2: #ccbda7; --muted: #9c8c77;
+  --accent: #dd8f98; --accent-strong: #e8aab0; --accent-2: #2f1a1d; --accent-text: #241b15;
+  --sun: #d8ab4a; --sun-soft: #332710;
+  --good: #8bbf6a; --good-bg: #1d2914; --warn: #e0b25a; --warn-bg: #332710; --bad: #e68b7f; --bad-bg: #351a16; --info: #c3a7e6; --info-bg: #241a33;
+  --glass: #241b15; --glass-2: #2d2219; --glass-border: #3c2d23; --glass-hi: #2d2219;
+  --page-glow-1: rgba(184, 134, 47, 0.12); --page-glow-2: rgba(221, 143, 152, 0.07);
+  --side-bg: #130c09; --side-bg-2: #1c110b; --side-text: #e4d4c2; --side-muted: #a78f79; --side-line: rgba(255, 255, 255, 0.08); --side-active: rgba(216, 171, 74, 0.16);
+  --hero-1: #160d0a; --hero-2: #3c1c23;
+  --chart-grid: #2c2119;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1b1410; --panel: #241b15; --panel-2: #2d2219; --border: #3c2d23; --border-strong: #513c2d;
+    --text: #f1e8d9; --text-2: #ccbda7; --muted: #9c8c77;
+    --accent: #dd8f98; --accent-strong: #e8aab0; --accent-2: #2f1a1d; --accent-text: #241b15;
+    --sun: #d8ab4a; --sun-soft: #332710;
+    --good: #8bbf6a; --good-bg: #1d2914; --warn: #e0b25a; --warn-bg: #332710; --bad: #e68b7f; --bad-bg: #351a16; --info: #c3a7e6; --info-bg: #241a33;
+    --glass: #241b15; --glass-2: #2d2219; --glass-border: #3c2d23; --glass-hi: #2d2219;
+    --page-glow-1: rgba(184, 134, 47, 0.12); --page-glow-2: rgba(221, 143, 152, 0.07);
+    --side-bg: #130c09; --side-bg-2: #1c110b; --side-text: #e4d4c2; --side-muted: #a78f79; --side-line: rgba(255, 255, 255, 0.08); --side-active: rgba(216, 171, 74, 0.16);
+    --hero-1: #160d0a; --hero-2: #3c1c23;
+    --chart-grid: #2c2119;
+    color-scheme: dark;
+  }
+}
+
+/* --- Editorial typography: Fraunces serif for every display line --- */
+h1, h2, h3, .page-head h1, .panel-head h3, .hero h1, .brand-name, .desk-brand-name,
+.kpi-value, .hero-stats dt, .decision .cls, .lockup-name, .showcase-card b {
+  font-family: var(--display); font-optical-sizing: auto;
+}
+h1, .page-head h1, .hero h1 { font-weight: 540; letter-spacing: -0.012em; }
+.panel-head h3 { font-weight: 560; letter-spacing: -0.006em; }
+.page-head h1::before { background: var(--sun); height: 3px; width: 34px; }
+
+/* --- Paper sheets: solid warm panels, hairline rule, soft warm shadow --- */
+.panel { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: var(--radius); }
+.panel-head { border-bottom: 1px solid var(--border); background: transparent; }
+.kpi { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.kpi-value { font-weight: 560; letter-spacing: -0.01em; }
+
+/* --- Buttons: maroon primary, modest radius, warm shadow (no blue) --- */
+.btn { border-radius: 8px; }
+.btn.primary { background: var(--accent); background-image: none; border-color: var(--accent); color: var(--accent-text); box-shadow: 0 1px 2px rgba(124, 46, 59, 0.28); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-strong); background-image: none; border-color: var(--accent-strong); color: var(--accent-text); }
+
+/* --- Hero: warm maroon twilight, gold dawn glow, keeps the lattice screen --- */
+.hero { background-image: var(--lattice), radial-gradient(85% 120% at 78% 24%, rgba(184, 134, 47, 0.30) 0%, transparent 55%), linear-gradient(158deg, var(--hero-2), var(--hero-1) 72%); background-size: 56px 56px, auto, auto; }
+.hero-lead { color: #eccb6f; }
+.eyebrow.on-dark .eyebrow-icon { color: #eccb6f; }
+.hero-desc { color: #ead9c6; }
+.hero-desc b { color: #fff; }
+.hero-stats dt { color: #fdfbf6; }
+.hero-stats dd { color: #d3bfa6; }
+
+/* --- Hero map retinted to gold/sand on the maroon field --- */
+.hero-map .hm-land-a { stop-color: rgba(230, 193, 90, 0.18); }
+.hero-map .hm-land-b { stop-color: rgba(230, 193, 90, 0.04); }
+.hero-map .hm-coast { stroke: rgba(242, 223, 170, 0.6); }
+.hero-map .hm-contour path { stroke: rgba(242, 223, 170, 0.26); }
+.hero-map .hm-link line { stroke: rgba(242, 223, 170, 0.45); }
+.hero-map .hm-pulse { fill: rgba(230, 193, 90, 0.30); }
+.hero-map .hm-node.hub .hm-dot { fill: #eccb6f; }
+.hero-map .hm-node.hub .hm-pulse { fill: rgba(236, 203, 111, 0.40); }
+.hero-map .hm-name { fill: #fdf6e6; }
+.hero-map .hm-tag { fill: rgba(242, 227, 202, 0.72); }
+.hero-glow-a { stop-color: color-mix(in srgb, #eccb6f 40%, transparent); }
+
+/* --- Warm accents on nav, tables, theme control --- */
+table.t tbody tr:hover td { background: color-mix(in srgb, var(--sun-soft) 75%, transparent); }
+.tc-theme button.on { background: var(--accent); color: var(--accent-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.tc-lang .icon { color: var(--accent); }
