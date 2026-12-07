@@ -1,0 +1,20 @@
+# AI server for the public website (Render.com blueprint, free plan).
+# Free option: a Google AI Studio key in GEMINI_API_KEY (no card needed). Optional: ANTHROPIC_API_KEY
+# instead (paid) – set OFP_PROVIDER=claude to use it. Keys live only here, never in the website.
+services:
+  - type: web
+    name: oman-feasibility-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OFP_ALLOWED_ORIGINS
+        value: https://YOUR-GITHUB-USERNAME.github.io
+      - key: OFP_DAILY_LIMIT
+        value: "200"
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,177 @@
+import { lazy, Suspense, useState, type ComponentType } from 'react';
+import { t } from './lib/i18n';
+import { useApp, type PageId } from './state';
+import { ErrorBoundary, Seg, Spinner } from './ui/components';
+import { LogoLockup, LogoMark } from './ui/Logo';
+import { Icon } from './ui/icons';
+import { NAV, JOURNEY, groupOf, itemOf, journeyStep } from './nav';
+import { decisionTone } from './pages/Dashboard';
+import { omr } from './lib/format';
+import ChatWidget from './ui/ChatWidget';
+
+const page = (f: () => Promise<{ default: ComponentType }>) => lazy(f);
+const PAGES: Record<PageId, ComponentType> = {
+  home: page(() => import('./pages/Home')),
+  guide: page(() => import('./pages/Guide')),
+  assistant: page(() => import('./pages/Assistant')),
+  dashboard: page(() => import('./pages/Dashboard')),
+  market: page(() => import('./pages/Market')),
+  technical: page(() => import('./pages/Technical')),
+  pfd: page(() => import('./pages/Pfd')),
+  layout: page(() => import('./pages/Layout')),
+  locations: page(() => import('./pages/Locations')),
+  renewable: page(() => import('./pages/Renewable')),
+  capex: page(() => import('./pages/Capex')),
+  opex: page(() => import('./pages/Opex')),
+  financial: page(() => import('./pages/Financial')),
+  tax: page(() => import('./pages/Tax')),
+  sensitivity: page(() => import('./pages/Sensitivity')),
+  recommendations: page(() => import('./pages/Recommendations')),
+  database: page(() => import('./pages/Database')),
+  sources: page(() => import('./pages/Sources')),
+  validation: page(() => import('./pages/Validation')),
+  reports: page(() => import('./pages/Reports')),
+  saved: page(() => import('./pages/Saved')),
+  settings: page(() => import('./pages/Settings')),
+};
+
+export { NAV } from './nav';
+
+const TABS = ['home', 'dashboard', 'financial', 'reports'] as const;
+
+export default function App() {
+  const { page, go, spec, analysis, analysisError, lang, setLang, theme, setTheme, ai, saved, stale } = useApp();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const item = itemOf(page);
+  const blocked = item.needsProject && (!spec || !analysis);
+  const Page = blocked ? PAGES.home : PAGES[page];
+  const shown = blocked ? 'home' : page;
+  const group = groupOf(shown);
+  const step = journeyStep(shown, !!spec);
+  const stepIdx = JOURNEY.findIndex((j) => j.key === step);
+  const open = (id: typeof page, anchor?: string) => {
+    go(id);
+    setMobileOpen(false);
+    if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+    else document.querySelector('.content')?.scrollTo({ top: 0 });
+  };
+  return (
+    <div className={`app${mobileOpen ? ' mobile-open' : ''}`}>
+      <aside className="sidebar" aria-label="Navigation">
+        <div className="brand">
+          {lang === 'ar' ? (
+            <>
+              <LogoMark size={40} />
+              <div className="brand-text">
+                <div className="brand-name">{t('Oman Feasibility Calculator')}</div>
+                <div className="brand-sub">{t('AI techno-economic assessment')}</div>
+              </div>
+            </>
+          ) : (
+            <LogoLockup size={40} sub={t('AI techno-economic assessment')} />
+          )}
+          <button className="side-close show-mobile" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+            <Icon name="close" />
+          </button>
+        </div>
+        {spec && analysis ? (
+          <button className="side-project" onClick={() => open('dashboard')}>
+            <span className="side-project-label">{t('Current project')}</span>
+            <span className="side-project-name">{spec.name}</span>
+            <span className="side-project-meta">
+              <span className={`verdict-dot ${decisionTone(analysis.decision.cls)}`} />
+              {analysis.decision.cls}
+            </span>
+            <span className="side-project-npv">NPV {omr(analysis.result.kpis.npv)} OMR</span>
+          </button>
+        ) : (
+          <button className="side-project empty" onClick={() => open('home')}>
+            <span className="side-project-label">{t('No project open')}</span>
+            <span className="side-project-name">{t('Start with your idea')} →</span>
+          </button>
+        )}
+        <nav className="nav">
+          {NAV.map((g) => (
+            <div key={g.group} className="nav-section">
+              <div className="nav-group" title={t(g.hint)}>{t(g.group)}</div>
+              {g.items.map((it) => (
+                <button
+                  key={it.id}
+                  className={shown === it.id ? 'active' : ''}
+                  disabled={it.needsProject && !spec}
+                  title={it.needsProject && !spec ? 'Create or open a project first' : t(it.label)}
+                  aria-current={shown === it.id ? 'page' : undefined}
+                  onClick={() => open(it.id)}
+                >
+                  <span className="nav-tile"><Icon name={it.id} size={16} /></span>
+                  <span className="nav-label">{t(it.label)}</span>
+                  {it.needsProject && !spec && <Icon name="lock" size={13} className="nav-lock" />}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="side-foot">{t('Preliminary decision support – not an investment guarantee or approved engineering design.')}</div>
+      </aside>
+      <div className="scrim" onClick={() => setMobileOpen(false)} />
+      <main className="main">
+        <header className="topbar">
+          <button className="icon-btn show-mobile" onClick={() => setMobileOpen((o) => !o)} aria-label="Menu">
+            <Icon name="menu" />
+          </button>
+          <span className="show-mobile topbar-mark"><LogoMark size={30} /></span>
+          <div className="crumbs">
+            {group && <span className="crumb-group hide-mobile">{t(group.group)}</span>}
+            {group && <span className="crumb-sep hide-mobile">/</span>}
+            <span className="title">{spec ? spec.name : t('Oman Feasibility Calculator')}</span>
+          </div>
+          {spec && <span className="pill hide-mobile">{stale ? 'Recalculating…' : saved ? t('Saved') : 'Saving…'}</span>}
+          <div className="spacer" />
+          {ai && (
+            <span className={`pill ${ai.mode === 'offline' ? '' : 'good'} hide-mobile`} title={ai.detail}>
+              {ai.mode === 'artifact' ? 'AI: Claude (viewer)' : ai.mode === 'server' ? (ai.provider === 'gemini' ? 'AI: Gemini (live)' : 'AI: Claude API') : 'Offline mode · cited data'}
+            </span>
+          )}
+          <Seg value={lang} onChange={setLang} options={[{ v: 'en', label: 'EN' }, { v: 'ar', label: 'ع' }]} />
+          <Seg value={theme} onChange={setTheme} options={[{ v: 'light', label: '☀' }, { v: 'system', label: 'A' }, { v: 'dark', label: '☾' }]} />
+        </header>
+        <div className="content" onClick={() => mobileOpen && setMobileOpen(false)}>
+          {spec && analysis && step && (
+            <ol className="journey" aria-label={t('Your path')}>
+              {JOURNEY.map((j, k) => (
+                <li key={j.key} className={k < stepIdx ? 'done' : k === stepIdx ? 'on' : ''}>
+                  <button onClick={() => open(j.page, j.anchor)} aria-current={k === stepIdx ? 'step' : undefined}>
+                    <span className="j-n">{k < stepIdx ? <Icon name="check" size={14} /> : k + 1}</span>
+                    <span className="j-l">{t(j.label)}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {analysisError && spec && <div className="note bad" style={{ maxWidth: 1320, margin: '0 auto 12px' }}>Model error: {analysisError}. Check the advanced inputs for invalid values.</div>}
+          <ErrorBoundary resetKey={`${page}:${spec?.id ?? ''}`}>
+            <Suspense fallback={<div className="empty"><Spinner /> Loading…</div>}>
+              <Page />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+        <nav className="tabbar show-mobile" aria-label="Quick navigation">
+          {TABS.map((id) => {
+            const it = itemOf(id);
+            return (
+              <button key={id} className={shown === id ? 'on' : ''} disabled={it.needsProject && !spec} onClick={() => open(id)}>
+                <Icon name={id} size={21} />
+                <span>{t({ home: 'Home', dashboard: 'Result', financial: 'Money', reports: 'Report' }[id])}</span>
+              </button>
+            );
+          })}
+          <button className={mobileOpen ? 'on' : ''} onClick={() => setMobileOpen((o) => !o)}>
+            <Icon name="menu" size={21} />
+            <span>{t('All pages')}</span>
+          </button>
+        </nav>
+      </main>
+      <ChatWidget />
+    </div>
+  );
+}

@@ -1,0 +1,2714 @@
+{
+ "dbVersion": "2026.12.07",
+ "datapoints": [
+  {
+   "id": "tax.cit_standard",
+   "label": "Corporate income tax – standard rate",
+   "value": 0.15,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "investoman_why",
+    "pwc_cit",
+    "deloitte2026"
+   ],
+   "appliesTo": "All companies except qualifying SMEs and petroleum",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "category": "tax"
+  },
+  {
+   "id": "tax.cit_sme",
+   "label": "Corporate income tax – small company rate",
+   "value": 0.03,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "pwc_cit"
+   ],
+   "appliesTo": "Omani establishments/LLCs with registered capital ≤ OMR 60,000, gross income ≤ OMR 150,000, average employees ≤ 25, excluding air/sea transport, natural-resource extraction, banking/insurance/financial services, public-utility concessions",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.loss_cf",
+   "label": "Tax loss carry-forward period",
+   "value": 5,
+   "unit": "years",
+   "cls": "official",
+   "sources": [
+    "deloitte2026"
+   ],
+   "notes": "Losses in first 5 years of an exemption period (or from 2020) may be carried forward indefinitely; no carry-back.",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.vat",
+   "label": "VAT standard rate",
+   "value": 0.05,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "investoman_why",
+    "pwc_other",
+    "deloitte2026"
+   ],
+   "notes": "Zero-rated: exports, oil/gas & derivatives, supplies to/within free zones, basic foods, medicines. Exempt: financial services, healthcare, education, residential rent, undeveloped land, local passenger transport.",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "category": "tax"
+  },
+  {
+   "id": "tax.vat_threshold",
+   "label": "VAT mandatory registration threshold",
+   "value": 38500,
+   "unit": "OMR/yr",
+   "cls": "official",
+   "sources": [
+    "pwc_other",
+    "deloitte2026"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.customs",
+   "label": "Customs duty – GCC common external tariff (general)",
+   "value": 0.05,
+   "unit": "fraction of CIF",
+   "cls": "official",
+   "sources": [
+    "pwc_other",
+    "tradegov_tariffs"
+   ],
+   "notes": "trade.gov states 'generally not exceeding 10%'; 5% is the standard rate. Industrial-licence holders can obtain exemption on machinery, spare parts, raw materials and packaging (Oman Customs).",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.wht_services",
+   "label": "Withholding tax – royalties, technical services, management fees to non-residents",
+   "value": 0.1,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "deloitte2026"
+   ],
+   "notes": "Dividends and interest WHT suspended (royal directive 11 Jan 2023).",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.dep_building",
+   "label": "Tax depreciation – permanent buildings (straight-line)",
+   "value": 0.04,
+   "unit": "fraction/yr",
+   "cls": "official",
+   "sources": [
+    "pwc_ded"
+   ],
+   "notes": "Rate doubled for buildings used for industrial purposes (8%). Semi-permanent buildings 15%.",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.dep_machinery",
+   "label": "Tax depreciation – other machinery & equipment (pool, NBV)",
+   "value": 0.15,
+   "unit": "fraction/yr",
+   "cls": "official",
+   "sources": [
+    "pwc_ded"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.dep_heavy",
+   "label": "Tax depreciation – heavy equipment, vehicles, furniture, software (pool, NBV)",
+   "value": 0.3333,
+   "unit": "fraction/yr",
+   "cls": "official",
+   "sources": [
+    "pwc_ded"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.dep_infra",
+   "label": "Tax depreciation – pipelines, roads, jetties (straight-line)",
+   "value": 0.1,
+   "unit": "fraction/yr",
+   "cls": "official",
+   "sources": [
+    "pwc_ded"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.zone_holiday_new",
+   "label": "SEZ/FZ corporate tax exemption – new enterprises (RD 38/2025)",
+   "value": 10,
+   "unit": "years",
+   "cls": "official",
+   "sources": [
+    "ey_rd38_2025"
+   ],
+   "notes": "10 years from start of operations, extendable twice for activities of special nature; criteria in Executive Regulation. Excludes banks, insurers, telecoms, contractors, road & maritime transport. Existing zone enterprises keep legacy privileges (25–30 yrs).",
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.madayn_holiday",
+   "label": "Industrial estates (Madayn) – profit tax exemption for industrial projects",
+   "value": 5,
+   "unit": "years",
+   "cls": "official",
+   "sources": [
+    "opaz_madayn",
+    "deloitte2026"
+   ],
+   "notes": "Listed by OPAZ and Deloitte (5-year non-renewable manufacturing exemption). Eligibility must be confirmed with the Tax Authority; not applied by default.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "tax.pillar2",
+   "label": "Top-up tax (IIR) for MNE groups ≥ EUR 750m revenue",
+   "value": 0.15,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "pwc_cit",
+    "deloitte2026"
+   ],
+   "notes": "RD 70/2024, effective 1 Jan 2025; executive regulations pending. Affects zone tax holidays for large MNE groups.",
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "tax"
+  },
+  {
+   "id": "ss.employer_omani",
+   "label": "Social insurance – employer share for Omani employees",
+   "value": 0.155,
+   "unit": "fraction of salary",
+   "cls": "official",
+   "sources": [
+    "issa_oman_2024",
+    "deloitte2026"
+   ],
+   "notes": "13.5% (old age, disability, death) + 1% occupational injury + 1% Job Security Fund. PwC lists 14.5% employer total; difference is the JSF. Contributions are capped at a salary of OMR 3,000/month (ISSA).",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "category": "labour"
+  },
+  {
+   "id": "ss.employer_expat",
+   "label": "Social insurance – employer share for non-Omani employees",
+   "value": 0.03,
+   "unit": "fraction of salary",
+   "cls": "official",
+   "sources": [
+    "pwc_other",
+    "pwc_ind_other"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "category": "labour",
+   "notes": "Work injury 1% + maternity 1% + sick leave 1% (PwC, reviewed July 2026). Earlier entry used 1% (work injury only). From 19 July 2027 add the 9% expat savings scheme (ss.expat_savings)."
+  },
+  {
+   "id": "labour.minwage_omani",
+   "label": "Minimum wage – Omani nationals (private sector)",
+   "value": 325,
+   "unit": "OMR/month",
+   "cls": "official",
+   "sources": [
+    "gulfnews_minwage",
+    "observer_ncsi_wages_2026"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-04",
+   "category": "labour",
+   "notes": "Corroborated by the NCSI 2025 basic-wage table, whose lowest band starts at RO 325. Confirm the current decision with the Ministry of Labour."
+  },
+  {
+   "id": "labour.expat_overhead",
+   "label": "Expatriate employment overhead (housing, visa/permit, flights, end-of-service)",
+   "value": 0.3,
+   "unit": "fraction of base salary",
+   "low": 0.2,
+   "high": 0.45,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Typical GCC employer practice; verify with HR quotations. From 19 July 2027 the 9% expatriate savings scheme (ss.expat_savings) replaces end-of-service gratuity, so it sits inside this overhead rather than on top of it.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "labour"
+  },
+  {
+   "id": "elec.nonres",
+   "label": "Electricity tariff – non-residential (government, commercial, industrial, tourism)",
+   "value": 0.025,
+   "unit": "OMR/kWh",
+   "cls": "official",
+   "sources": [
+    "observer_elec_2025",
+    "tot_elec_2025",
+    "apsr_tariffs"
+   ],
+   "effective": "2025-01-01",
+   "appliesTo": "Non-residential accounts ≤ 100 MWh/yr (flat 25 baisa/kWh)",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "utility",
+   "notes": "APSR Decision 2024/43–44, in force 1 Jan 2025: one flat 25 baisa/kWh for all non-residential accounts (government, commercial, industrial, tourism) at every consumption level, excl. 5% VAT. Applies nationally, including Duqm, Sohar and Salalah zones (Nama / Tanweer / Nama Dhofar networks). No separate 2026 non-residential schedule was found in public sources; the APSR tariff page could not be read – confirm the 2026 statement of charges with Nama Supply."
+  },
+  {
+   "id": "elec.crt",
+   "label": "Electricity – Cost Reflective Tariff (CRT) for non-residential > 100 MWh/yr",
+   "value": 0.025,
+   "unit": "OMR/kWh",
+   "low": 0.018,
+   "high": 0.035,
+   "cls": "estimate",
+   "sources": [
+    "observer_elec_2025",
+    "apsr_tariffs"
+   ],
+   "method": "CRT = wholesale + transmission + distribution + supply cost, set annually by APSR (variable, fixed seasonal, or fixed non-seasonal options). Rates for 2026/2027 were not obtainable; the flat non-residential rate is used as the central value with a ±30% band. Large industrial users may negotiate.",
+   "confidence": "low",
+   "verified": "2026-12-06",
+   "category": "utility",
+   "notes": "Cost-Reflective Tariff: mandatory for non-residential accounts above 100 MWh/yr (Oman Observer, Times of Oman, APSR decision Dec 2024). Charge = wholesale + transmission + distribution + supply cost, by season and time of use; options: variable, fixed seasonal, fixed non-seasonal. The 2025/2026 rate tables (Nama Supply PDF) could not be retrieved, so 25 bz/kWh (range 18–35) is used as an estimate – replace with your Nama Supply CRT offer."
+  },
+  {
+   "id": "elec.agri",
+   "label": "Electricity tariff – agriculture & fisheries (tiered)",
+   "value": 0.012,
+   "unit": "OMR/kWh",
+   "cls": "official",
+   "sources": [
+    "observer_elec_2025"
+   ],
+   "notes": "12 bz ≤3,000 kWh; 16 bz 3,001–6,000; 24 bz >6,000 kWh.",
+   "effective": "2025-01-01",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "utility"
+  },
+  {
+   "id": "water.nonres",
+   "label": "Potable water tariff – commercial / government (Nama Water Services)",
+   "value": 1.32,
+   "unit": "OMR/m³",
+   "cls": "official",
+   "sources": [
+    "nws_tariffs",
+    "nama_dhofar_water_2025",
+    "sfz_utilities",
+    "tot_water_2020"
+   ],
+   "notes": "OMR 1.320/m³ for commercial and government accounts (Nama Water Services) and for non-residential accounts in Dhofar (Nama Dhofar, 2025); Salalah Free Zone quotes the same 1.320 rate. No separate industrial rate is published – industrial users pay the non-residential rate unless they have a bulk/zone contract. Wastewater: OMR 0.231/m³ (commercial), 0.193 (government); sewage fee OMR 5.250/month. Excl. VAT. Checked 6 Dec 2026.",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "utility"
+  },
+  {
+   "id": "water.bulk_fixed",
+   "label": "Bulk desalinated water – fixed charge (OPWP BST 2025)",
+   "value": 0.124,
+   "unit": "OMR/(m³/day)/day",
+   "cls": "official",
+   "sources": [
+    "opwp_bst_water_2025"
+   ],
+   "effective": "2025-01-01",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "utility",
+   "notes": "OPWP 2025 bulk tariff to Nama (wholesale, not paid by a factory). For comparison, the 2026 Dhofar bulk tariff is 0.142 OMR per day per m³/day capacity (Nama PWP)."
+  },
+  {
+   "id": "water.bulk_variable",
+   "label": "Bulk desalinated water – variable charge, annual average (OPWP BST 2025)",
+   "value": 0.093,
+   "unit": "OMR/m³",
+   "low": 0.08,
+   "high": 0.21,
+   "cls": "official",
+   "sources": [
+    "opwp_bst_water_2025"
+   ],
+   "method": "Simple average of monthly off-peak values (0.080 Jan–Mar & Nov–Dec, 0.095 Apr & Oct, 0.108 May–Jul, 0.098 Aug–Sep).",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "utility",
+   "notes": "OPWP 2025 wholesale bulk tariff (seasonal bands). 2026 Dhofar network: 0.080 OMR/m³ (Nov–Mar) up to 0.221 (May–Jun peak band) (Nama PWP). Used only for desalination projects selling water."
+  },
+  {
+   "id": "gas.industrial",
+   "label": "Natural gas price for industry (latest disclosed contract price, 2026)",
+   "value": 5.41,
+   "unit": "USD/MMBtu",
+   "low": 5.25,
+   "high": 7.1,
+   "cls": "market",
+   "sources": [
+    "observer_omifco_gas_2026",
+    "observer_igc_pricing_2026"
+   ],
+   "method": "IGC–OMIFCO agreement: USD 5.25/MMBtu base (2025) escalating 3%/yr → 5.41 in 2026; 7.1 assumed in OMIFCO's expansion feasibility study (upper bound). No general industrial tariff is published; actual price is set in each gas allocation agreement.",
+   "confidence": "medium",
+   "verified": "2026-12-04",
+   "category": "utility",
+   "notes": "Replaces the earlier USD 3.5/MMBtu estimate based on the 2013–2015 schedule."
+  },
+  {
+   "id": "fuel.diesel_nonsub",
+   "label": "Diesel – price without National Subsidy Card (Dec 2026)",
+   "value": 0.444,
+   "unit": "OMR/L",
+   "cls": "official",
+   "sources": [
+    "observer_diesel_card_2026",
+    "observer_diesel_2026"
+   ],
+   "effective": "2026-12-01",
+   "notes": "Card price 0.258 OMR/L for eligible registered vehicles. Industrial/commercial users without a card pay the non-subsidised price (monthly). Vehicles with the National Diesel Subsidy Card pay 258 baisa/L from 1 Dec 2026; companies without the card pay the non-subsidised price.",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "category": "fuel"
+  },
+  {
+   "id": "fuel.m91",
+   "label": "Petrol M91 pump price (December 2026)",
+   "value": 0.229,
+   "unit": "OMR/L",
+   "cls": "market",
+   "sources": [
+    "yalla_fuel_dec2026"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "category": "fuel"
+  },
+  {
+   "id": "fuel.m95",
+   "label": "Petrol M95 pump price (December 2026)",
+   "value": 0.239,
+   "unit": "OMR/L",
+   "cls": "market",
+   "sources": [
+    "yalla_fuel_dec2026"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "category": "fuel"
+  },
+  {
+   "id": "macro.inflation_2025",
+   "label": "Average CPI inflation 2025",
+   "value": 0.01,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_cbo_2025"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "macro.inflation_2026p",
+   "label": "Projected average inflation 2026 (CBO)",
+   "value": 0.026,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_cbo_2025"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "macro.gdp_2025",
+   "label": "Real GDP growth 2025",
+   "value": 0.024,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_cbo_2025"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "macro.policy_rate",
+   "label": "CBO repo (policy) rate",
+   "value": 0.045,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_cbo_repo_2026"
+   ],
+   "notes": "Raised from 4.25% to 4.5% effective 17 Sep 2026, following the US Federal Reserve (OMR is pegged to the USD).",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "category": "macro",
+   "effective": "2026-09-17"
+  },
+  {
+   "id": "macro.loan_rate",
+   "label": "Average interest rate on total bank loans (Sep 2026, NCSI)",
+   "value": 0.05474,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_lending_2026"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "macro.project_loan_spread",
+   "label": "Project-finance spread over average loan rate",
+   "value": 0.01,
+   "unit": "fraction",
+   "low": 0,
+   "high": 0.025,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Greenfield project debt typically priced above the system average; verify with bank term sheet.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "macro.cost_of_equity",
+   "label": "Cost of equity (CAPM build-up)",
+   "value": 0.1358,
+   "unit": "fraction",
+   "low": 0.1,
+   "high": 0.16,
+   "cls": "reference",
+   "sources": [
+    "damodaran_ctryprem_2026",
+    "observer_cbo_repo_2026"
+   ],
+   "method": "r_e = r_f + β·ERP_Oman + size premium = 4.50% (CBO repo rate, Sep 2026; OMR pegged to USD) + 1.0 × 7.08% (Damodaran Jan 2026 total ERP for Oman) + 2.0% (small/illiquid project premium, estimate) = 13.58%.",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "category": "macro"
+  },
+  {
+   "id": "fx.usd_omr",
+   "label": "Exchange rate (fixed peg)",
+   "value": 0.3845,
+   "unit": "OMR/USD",
+   "cls": "official",
+   "sources": [
+    "cbo_peg"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "land.madayn",
+   "label": "Madayn industrial land rent (first 5 years)",
+   "value": 1,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "madayn_sohar_ic",
+    "opaz_madayn"
+   ],
+   "notes": "Madayn Suhar Industrial City page (updated Apr 2026): \"Industrial Annual Rent /m²: OMR 1\". OPAZ says OMR 1 per m² per year for the first five years for industrial uses – later years may be revised. Applied to all Madayn industrial cities (Sohar, Rusayl, Nizwa, Sur, Samail, Buraimi, Ibri, Raysut); other cities do not publish their own rate.",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "land"
+  },
+  {
+   "id": "land.duqm_heavy",
+   "label": "Duqm SEZ land lease – heavy industry",
+   "value": 0.5,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "notes": "SEZAD official table (page last updated 16 Nov 2019, still the published rate): heavy 0.5, medium 0.85, light industry/warehouse/commercial 1.0, tourism 0.75, beach tourism 1.5, clean energy 0.1, prime commercial-residential 2.0 OMR/m²/yr. Usufruct up to 50 years. A 2025 developer comparison (Sandan) quotes 0.5–1 for large Duqm sites, consistent with this table. Old electricity rates on the same SEZAD page (12/24 bz) are superseded by the 2025 APSR tariff.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "category": "land"
+  },
+  {
+   "id": "land.duqm_medium",
+   "label": "Duqm SEZ land lease – medium industry",
+   "value": 0.85,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "land"
+  },
+  {
+   "id": "land.duqm_light",
+   "label": "Duqm SEZ land lease – light industry / warehouse",
+   "value": 1,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "land"
+  },
+  {
+   "id": "land.duqm_clean",
+   "label": "Duqm SEZ land lease – clean energy",
+   "value": 0.1,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "land"
+  },
+  {
+   "id": "land.freezone_est",
+   "label": "Free-zone industrial land rent (Sohar / Salalah / Al Mazunah / Khazaen) – estimate",
+   "value": 1.5,
+   "unit": "OMR/m²/yr",
+   "low": 1,
+   "high": 3,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "No published rate found on operator sites; bracketed by Madayn (1.0) and typical serviced-plot premiums. Request a quotation from the zone operator.",
+   "confidence": "low",
+   "verified": "2026-12-06",
+   "category": "land",
+   "notes": "Used only where no zone-specific figure exists (Al Mazunah Free Zone). Market comparisons for other free zones range OMR 1–3/m²/yr (Salalah 1–1.5, Khazaen 1.8–2.2, Sohar 2–3). Al Mazunah publishes no rate – request a quote from OPAZ."
+  },
+  {
+   "id": "land.commercial_muscat",
+   "label": "Commercial premises rent, Muscat (retail/office) – estimate",
+   "value": 60,
+   "unit": "OMR/m²/yr",
+   "low": 36,
+   "high": 108,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate",
+    "cavendish_zones_2025"
+   ],
+   "method": "Approx. OMR 3–10 per m² per month depending on district; verify with brokers.",
+   "confidence": "low",
+   "verified": "2026-12-06",
+   "category": "land",
+   "notes": "Retail/office rent in Muscat, engineering estimate (OMR 5/m²/month). Cross-check: Knowledge Oasis Muscat offices OMR 7–9 per m² depending on services (Cavendish Maxwell 2025, usually quoted per month ≈ OMR 84–108/yr). Use your landlord quote."
+  },
+  {
+   "id": "freight.road",
+   "label": "Road freight cost (full truckload)",
+   "value": 0.025,
+   "unit": "OMR/t·km",
+   "low": 0.018,
+   "high": 0.04,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Typical GCC FTL rates of ~USD 0.05–0.10 per t·km; verify with logistics quotations.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "logistics"
+  },
+  {
+   "id": "build.industrial_cost",
+   "label": "Industrial building construction cost (steel portal frame, fit-out excluded)",
+   "value": 180,
+   "unit": "OMR/m²",
+   "low": 140,
+   "high": 260,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "construction"
+  },
+  {
+   "id": "solar.ghi_manah",
+   "label": "GHI site rating – Manah (near Nizwa)",
+   "value": 6.66,
+   "unit": "kWh/m²/day",
+   "low": 6.47,
+   "high": 6.85,
+   "cls": "official",
+   "sources": [
+    "opwp_solar2012"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.ghi_adam",
+   "label": "GHI site rating – Adam",
+   "value": 6.61,
+   "unit": "kWh/m²/day",
+   "cls": "official",
+   "sources": [
+    "opwp_solar2012"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.ghi_ibri",
+   "label": "GHI site rating – Ibri",
+   "value": 6.26,
+   "unit": "kWh/m²/day",
+   "cls": "official",
+   "sources": [
+    "opwp_solar2012"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.ghi_khaburah",
+   "label": "GHI site rating – Al Khaburah (Batinah)",
+   "value": 6.18,
+   "unit": "kWh/m²/day",
+   "cls": "official",
+   "sources": [
+    "opwp_solar2012"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.pv_salalah",
+   "label": "PV specific yield – Salalah (fixed optimal tilt, PVGIS)",
+   "value": 1814,
+   "unit": "kWh/kWp/yr",
+   "cls": "reference",
+   "sources": [
+    "marzouk2021"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.pv_muscat",
+   "label": "PV specific yield – Muscat (fixed optimal tilt, PVGIS)",
+   "value": 1809,
+   "unit": "kWh/kWp/yr",
+   "cls": "reference",
+   "sources": [
+    "marzouk2021"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.pv_thumrait",
+   "label": "PV specific yield – Thumrait (highest of 40 wilayats, PVGIS)",
+   "value": 1959,
+   "unit": "kWh/kWp/yr",
+   "cls": "reference",
+   "sources": [
+    "marzouk2021"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "solar.pv_madha",
+   "label": "PV specific yield – Madha (lowest of 40 wilayats, PVGIS)",
+   "value": 1754,
+   "unit": "kWh/kWp/yr",
+   "cls": "reference",
+   "sources": [
+    "marzouk2021"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "wind.dhofar",
+   "label": "Typical average wind speed – southern/coastal Dhofar",
+   "value": 5,
+   "unit": "m/s",
+   "cls": "reference",
+   "sources": [
+    "coyle2017"
+   ],
+   "notes": "Height not stated in source; Harweel 50 MW wind farm (3–3.2 MW turbines, 120 m).",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "pv.capex",
+   "label": "Utility-scale PV installed cost (global weighted average 2023)",
+   "value": 691,
+   "unit": "USD/kW",
+   "low": 600,
+   "high": 950,
+   "cls": "reference",
+   "sources": [
+    "irena_rpgc2024"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-07",
+   "category": "renewable",
+   "method": "IRENA 2024 global weighted-average total installed cost for utility-scale PV (USD 691/kW; 758 in 2023). Ibri II (Oman, 500 MWac, 2019–21) cost USD 400–422 M ≈ USD 800–844 per kWac.",
+   "effective": "2024-12-31"
+  },
+  {
+   "id": "pv.om",
+   "label": "PV O&M cost",
+   "value": 12,
+   "unit": "USD/kW/yr",
+   "low": 8,
+   "high": 18,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "wind.capex",
+   "label": "Onshore wind installed cost",
+   "value": 1300,
+   "unit": "USD/kW",
+   "low": 1000,
+   "high": 1700,
+   "cls": "estimate",
+   "sources": [
+    "irena_rpgc2023",
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "bess.capex",
+   "label": "Battery storage installed cost (4-h utility)",
+   "value": 300,
+   "unit": "USD/kWh",
+   "low": 200,
+   "high": 450,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "grid.emission_factor",
+   "label": "Oman grid CO₂ emission factor (gas-fired system)",
+   "value": 0.45,
+   "unit": "tCO₂/MWh",
+   "low": 0.4,
+   "high": 0.6,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Combined-cycle/open-cycle gas mix typical range; verify with APSR/OPWP statistics.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "renewable"
+  },
+  {
+   "id": "land.agri_est",
+   "label": "Agricultural land lease (MAFWR / private farm) – estimate",
+   "value": 0.2,
+   "unit": "OMR/m²/yr",
+   "low": 0.05,
+   "high": 0.5,
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Agricultural plots are leased far below industrial rates; verify with MAFWR or landowner.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "land"
+  },
+  {
+   "id": "elec.agri_top",
+   "label": "Electricity – agriculture & fisheries, top tier (>6,000 kWh)",
+   "value": 0.024,
+   "unit": "OMR/kWh",
+   "cls": "official",
+   "sources": [
+    "observer_elec_2025"
+   ],
+   "effective": "2025-01-01",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "utility"
+  },
+  {
+   "id": "macro.escalation",
+   "label": "Price and cost escalation assumption",
+   "value": 0.02,
+   "unit": "fraction/yr",
+   "low": 0.01,
+   "high": 0.026,
+   "cls": "estimate",
+   "sources": [
+    "observer_cbo_2025"
+   ],
+   "method": "Between 2025 actual CPI (1.0%) and CBO 2026 projection (2.6%).",
+   "confidence": "medium",
+   "verified": "2026-12-03",
+   "category": "macro"
+  },
+  {
+   "id": "emis.gas",
+   "label": "CO₂ emission factor – natural gas combustion",
+   "value": 0.0531,
+   "unit": "tCO₂/MMBtu",
+   "cls": "reference",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "Standard combustion factor ≈ 53.1 kg CO₂/MMBtu (US EPA GHG emission factors hub).",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "environment"
+  },
+  {
+   "id": "emis.diesel",
+   "label": "CO₂ emission factor – diesel",
+   "value": 0.00268,
+   "unit": "tCO₂/L",
+   "cls": "reference",
+   "sources": [
+    "eng_estimate"
+   ],
+   "method": "≈ 2.68 kg CO₂ per litre (IPCC default, 74.1 t/TJ).",
+   "confidence": "high",
+   "verified": "2026-12-03",
+   "category": "environment"
+  },
+  {
+   "id": "land.renewable_est",
+   "label": "Land lease for utility-scale renewables outside Duqm – estimate",
+   "value": 0.1,
+   "unit": "OMR/m²/yr",
+   "low": 0.03,
+   "high": 0.3,
+   "cls": "estimate",
+   "sources": [
+    "sezad_costs",
+    "eng_estimate"
+   ],
+   "method": "By analogy with SEZAD's official clean-energy rate (OMR 0.1/m²/yr); renewable plants elsewhere are typically on government land under usufruct. Confirm with MoHUP / Hydrom.",
+   "confidence": "low",
+   "verified": "2026-12-03",
+   "category": "land"
+  },
+  {
+   "id": "labour.increment_omani",
+   "label": "Mandatory annual increment – Omani private-sector staff (central: 'good' rating)",
+   "value": 0.03,
+   "low": 0.02,
+   "high": 0.05,
+   "unit": "fraction of basic salary per year",
+   "cls": "official",
+   "sources": [
+    "observer_increment_2025"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-04",
+   "category": "labour",
+   "method": "MR 317/2025 Art. 2: 2–5% by performance rating; 3% ('good') used as the central value for Omani salary escalation."
+  },
+  {
+   "id": "labour.ncsi_share_below_600",
+   "label": "Share of insured private-sector Omanis with basic wage below RO 600 (2025)",
+   "value": 0.665,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_ncsi_wages_2026"
+   ],
+   "confidence": "medium",
+   "verified": "2026-12-04",
+   "category": "labour",
+   "notes": "42.4% earn RO 325 to <400. Used as a plausibility check on entered salaries, not as a model input."
+  },
+  {
+   "id": "macro.erp_oman",
+   "label": "Total equity risk premium – Oman (Damodaran, Jan 2026)",
+   "value": 0.0708,
+   "unit": "fraction",
+   "cls": "reference",
+   "sources": [
+    "damodaran_ctryprem_2026"
+   ],
+   "confidence": "high",
+   "verified": "2026-12-04",
+   "category": "macro",
+   "method": "Mature-market ERP 4.23% + country risk premium 2.85% (Moody's Baa3)."
+  },
+  {
+   "id": "macro.beta",
+   "label": "Equity beta for a single-asset project (assumption)",
+   "value": 1,
+   "low": 0.8,
+   "high": 1.4,
+   "unit": "–",
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-04",
+   "category": "macro",
+   "method": "Market-average beta assumed; industry betas for chemicals/manufacturing are typically 0.8–1.4."
+  },
+  {
+   "id": "macro.size_premium",
+   "label": "Small / illiquid project premium (assumption)",
+   "value": 0.02,
+   "low": 0,
+   "high": 0.04,
+   "unit": "fraction",
+   "cls": "estimate",
+   "sources": [
+    "eng_estimate"
+   ],
+   "confidence": "low",
+   "verified": "2026-12-04",
+   "category": "macro"
+  },
+  {
+   "id": "tax.pit_rate",
+   "label": "Personal income tax rate (from 1 Jan 2028)",
+   "value": 0.05,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "ey_pit_2025",
+    "pwc_pit_2025",
+    "kpmg_dbo_2026"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Royal Decree 56/2025. 5% on resident individuals' net income above the OMR 42,000 annual deduction. Most salaried staff will pay nothing. Effective 1 January 2028.",
+   "effective": "2028-01-01"
+  },
+  {
+   "id": "tax.pit_threshold",
+   "label": "Personal income tax – annual tax-free amount",
+   "value": 42000,
+   "unit": "OMR/yr",
+   "cls": "official",
+   "sources": [
+    "ey_pit_2025",
+    "pwc_pit_2025"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "A fixed OMR 42,000 is deducted from gross annual income (salary and other income) before the 5% applies."
+  },
+  {
+   "id": "tax.excise_100",
+   "label": "Excise tax – tobacco, energy drinks, pork, alcohol",
+   "value": 1,
+   "unit": "fraction of price",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Excise since 15 June 2019."
+  },
+  {
+   "id": "tax.excise_50",
+   "label": "Excise tax – carbonated and sugar-sweetened drinks",
+   "value": 0.5,
+   "unit": "fraction of price",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Sweetened drinks added 1 October 2020."
+  },
+  {
+   "id": "tax.municipal_rent",
+   "label": "Municipal tax on property rents",
+   "value": 0.03,
+   "unit": "fraction of rent",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Paid on leased commercial/residential property."
+  },
+  {
+   "id": "tax.municipal_hotel",
+   "label": "Municipal tax on hotel occupancy",
+   "value": 0.05,
+   "unit": "fraction of bill",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Leisure and cinema houses: 10%."
+  },
+  {
+   "id": "tax.tourism_restaurant",
+   "label": "Tourism tax – restaurants/cafés in tourist areas or franchises",
+   "value": 0.04,
+   "unit": "fraction of bill",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "tax.property_transfer",
+   "label": "Land and property transfer (registration) fee",
+   "value": 0.03,
+   "unit": "fraction of value",
+   "cls": "official",
+   "sources": [
+    "pwc_other"
+   ],
+   "category": "tax",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Paid to the Ministry of Housing. No annual property tax and no stamp duty in Oman."
+  },
+  {
+   "id": "ss.employee_omani",
+   "label": "Social insurance – employee share for Omani employees",
+   "value": 0.08,
+   "unit": "fraction of salary",
+   "cls": "official",
+   "sources": [
+    "issa_oman_2024",
+    "pwc_ind_other"
+   ],
+   "category": "labour",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "7.5% pension + 0.5% job security. Deducted from the employee's salary."
+  },
+  {
+   "id": "ss.employer_omani_breakdown",
+   "label": "Social insurance – Omani employer components (PwC table)",
+   "value": 0.145,
+   "unit": "fraction of salary",
+   "cls": "official",
+   "sources": [
+    "issa_oman_2024",
+    "pwc_ind_other",
+    "pwc_gcc_ss_2026"
+   ],
+   "category": "labour",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Pension 11% + work injury 1% + job security 0.5% + maternity 1% + sick leave 1% = 14.5%. Model uses 15.5% (ss.employer_omani) to stay conservative."
+  },
+  {
+   "id": "ss.expat_savings",
+   "label": "Expat end-of-service savings scheme – employer contribution (from 19 Jul 2027)",
+   "value": 0.09,
+   "unit": "fraction of basic salary",
+   "cls": "official",
+   "sources": [
+    "gulfnews_expat_savings_2026"
+   ],
+   "category": "labour",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Provident fund replaces gratuity for service from 19 July 2027 (Social Protection Fund, as reported). Employer pays 9% of basic salary monthly.",
+   "effective": "2027-07-19"
+  },
+  {
+   "id": "permit.cat1",
+   "label": "Expat work permit fee – Category 1 (senior/specialist), base",
+   "value": 301,
+   "unit": "OMR/permit",
+   "cls": "official",
+   "sources": [
+    "observer_permit_30pct_2026",
+    "tot_permit_fees_2026"
+   ],
+   "category": "permits",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Ministerial Decision 602/2025: -30% (≈ OMR 211) if the firm meets its Omanisation percentage; doubled if it does not. Licence valid 24 months (was 15)."
+  },
+  {
+   "id": "permit.cat2",
+   "label": "Expat work permit fee – Category 2 (technical/skilled), base",
+   "value": 251,
+   "unit": "OMR/permit",
+   "cls": "official",
+   "sources": [
+    "observer_permit_30pct_2026"
+   ],
+   "category": "permits",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "≈ OMR 176 with the 30% compliance discount; doubled if non-compliant."
+  },
+  {
+   "id": "permit.cat3",
+   "label": "Expat work permit fee – Category 3 (workers/labour), base",
+   "value": 201,
+   "unit": "OMR/permit",
+   "cls": "official",
+   "sources": [
+    "observer_permit_30pct_2026"
+   ],
+   "category": "permits",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "≈ OMR 141 with the 30% compliance discount; doubled if non-compliant."
+  },
+  {
+   "id": "permit.sme_riyada",
+   "label": "Expat work permit fee – Riyada-card SME, up to 5 workers",
+   "value": 100,
+   "unit": "OMR/permit",
+   "cls": "official",
+   "sources": [
+    "tejarah_setup_2025"
+   ],
+   "category": "permits",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "OMR 150 for 6–10 workers, provided at least one Omani is employed (MoL Decision 224/2022)."
+  },
+  {
+   "id": "permit.late_fine",
+   "label": "Late permit renewal fine",
+   "value": 10,
+   "unit": "OMR/month per worker",
+   "cls": "official",
+   "sources": [
+    "observer_permit_30pct_2026"
+   ],
+   "category": "permits",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Capped at OMR 500 per worker."
+  },
+  {
+   "id": "omanisation.transport_2025",
+   "label": "Omanisation target – transport & logistics (from 2025)",
+   "value": 0.2,
+   "unit": "fraction of workforce",
+   "cls": "official",
+   "sources": [
+    "observer_mtcit_omanisation_2024"
+   ],
+   "category": "labour",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Range 20–50% from 2025 depending on job, rising yearly toward 100%. ICT: 50–100% by 2026. MoL also reserves listed professions for Omanis and requires at least one Omani per establishment.",
+   "low": 0.2,
+   "high": 0.5
+  },
+  {
+   "id": "labour.omani_private_325_400",
+   "label": "Share of private-sector Omanis earning RO 325–400 per month (2024)",
+   "value": 0.4,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "gulfbase_ncsi_wages_2025"
+   ],
+   "category": "labour",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "138,632 of 348,866 insured private-sector Omanis (NCSI 2024). 16,172 earn RO 2,500 or more; 7,797 earn RO 2,000–2,500. Typical entry wage for Omani operators is near the RO 325 minimum."
+  },
+  {
+   "id": "labour.expat_private_income",
+   "label": "Average monthly income of an expatriate household, private sector",
+   "value": 687.58,
+   "unit": "OMR/month",
+   "cls": "official",
+   "sources": [
+    "observer_expat_income_2026"
+   ],
+   "category": "labour",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "NCSI Household Income & Expenditure Survey. Government-sector expat households: RO 1,667.97. All expat households: RO 717.15, of which salary RO 686.38. Role-by-role salary tables are not published by an official Omani source; enter role salaries from recruiter quotes."
+  },
+  {
+   "id": "invest.foreign_ownership",
+   "label": "Foreign ownership allowed in an Omani LLC (Foreign Capital Investment Law)",
+   "value": 1,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "investoman_why",
+    "kpmg_dbo_2026",
+    "trowers_fdi_2026"
+   ],
+   "category": "investment",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "Royal Decree 50/2019, in force January 2020: up to 100% foreign ownership except activities on the negative list (Ministerial Decision 209/2020, as amended)."
+  },
+  {
+   "id": "invest.min_capital_llc",
+   "label": "Minimum share capital – LLC / single-person company",
+   "value": 0,
+   "unit": "OMR",
+   "cls": "official",
+   "sources": [
+    "kpmg_dbo_2026",
+    "tejarah_setup_2025"
+   ],
+   "category": "investment",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "No minimum for LLC/SPC. Closed joint-stock (SAOC): OMR 500,000. Public (SAOG) and holding companies: OMR 2,000,000."
+  },
+  {
+   "id": "invest.registration_llc",
+   "label": "Company registration cost – standard LLC (CR, Chamber, municipality)",
+   "value": 100,
+   "unit": "OMR (one-off)",
+   "cls": "official",
+   "sources": [
+    "tejarah_setup_2025"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Ministry quotes OMR 50–150 for a standard LLC, and OMR 200–300 for all mandatory stages of a small company. Municipal licence renewed yearly and can reach hundreds of rials.",
+   "low": 50,
+   "high": 300
+  },
+  {
+   "id": "invest.fz_ownership",
+   "label": "Free zone / SEZ: foreign ownership and minimum capital",
+   "value": 1,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "kpmg_dbo_2026",
+    "opaz_sohar"
+   ],
+   "category": "investment",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "New Free Zone Law (RD 38/2025): 100% foreign ownership, no minimum capital, customs exemption on goods into/out of the zone, relaxed Omanisation, no personal income tax in zones (Sohar FZ page)."
+  },
+  {
+   "id": "invest.duqm_usufruct",
+   "label": "Duqm SEZ land usufruct term",
+   "value": 50,
+   "unit": "years",
+   "cls": "official",
+   "sources": [
+    "tejarah_setup_2025"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "Renewable for another 50 years."
+  },
+  {
+   "id": "land.duqm_commercial",
+   "label": "Duqm SEZ commercial / warehouse land rent",
+   "value": 1,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "category": "land",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "SEZAD table (2019): warehouse & stores 1.000, commercial 1.000, residential complexes 1.000, tourism 0.750, beach tourism 1.500, prime commercial-residential 2.000 OMR/m²/yr."
+  },
+  {
+   "id": "land.peie_estates_min",
+   "label": "Industrial estates (Rusayl, Sohar, Raysut, Nizwa, Buraimi) – minimum land rent (2013)",
+   "value": 0.25,
+   "unit": "OMR/m²/yr",
+   "cls": "official",
+   "sources": [
+    "meed_zones_2013"
+   ],
+   "category": "land",
+   "confidence": "low",
+   "verified": "2026-12-05",
+   "notes": "2013 MEED guide; Sur from 0.15. Old figure: check current Madayn price list (Madayn quotes OMR 1/m²/yr for the first 5 years, see land.madayn)."
+  },
+  {
+   "id": "utility.duqm_water_connection",
+   "label": "Duqm water connection fee (1-inch meter)",
+   "value": 40,
+   "unit": "OMR",
+   "cls": "official",
+   "sources": [
+    "sezad_costs"
+   ],
+   "category": "utility",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "½\" 10, ¾\" 20, 1\" 40, 2\" 100, 3\" 200 OMR; excludes meter and pipes."
+  },
+  {
+   "id": "fx.eur_usd",
+   "label": "Euro reference rate",
+   "value": 1.0989,
+   "unit": "USD/EUR",
+   "cls": "official",
+   "sources": [
+    "bdi_fx_20261117"
+   ],
+   "category": "macro",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "notes": "ECB reference rate, 17 Nov 2026. With the OMR peg (0.3845 OMR/USD): 1 EUR ≈ 0.4225 OMR."
+  },
+  {
+   "id": "byproduct.o2_industrial",
+   "label": "By-product oxygen – industrial market value",
+   "value": 80,
+   "low": 80,
+   "high": 100,
+   "unit": "EUR/t",
+   "cls": "reference",
+   "sources": [
+    "energiforsk_o2_2023",
+    "irena_o2_byproduct"
+   ],
+   "category": "byproduct",
+   "confidence": "low",
+   "verified": "2026-12-05",
+   "notes": "0.08–0.10 EUR/kg (Swedish industrial market). Sellable only with a nearby buyer (steel, refinery, wastewater, aquaculture) or pipeline; liquid-oxygen trucking is viable up to ~200–300 km, and air separation units compete at very low cost. Medical-grade oxygen sells far higher but needs purification and certification."
+  },
+  {
+   "id": "macro.inflation_2026_ytd",
+   "label": "Oman CPI inflation, Jan–Aug 2026 average (NCSI)",
+   "value": 0.029,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "observer_cbo_repo_2026"
+   ],
+   "category": "macro",
+   "confidence": "medium",
+   "verified": "2026-12-05",
+   "notes": "August 2026: 3.4% year on year. Higher than the 2.6% CBO projection; the escalation range (1–2.6%) is kept, and the sensitivity tests +2 points."
+  },
+  {
+   "id": "commodity.brent",
+   "label": "Crude oil, Brent (world price, Sep 2026)",
+   "value": 116.8,
+   "unit": "USD/bbl",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.dubai",
+   "label": "Crude oil, Dubai (Oman benchmark family) (world price, Sep 2026)",
+   "value": 93.3,
+   "unit": "USD/bbl",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "Gulf crude marker; Oman crude trades on the DME/GME Oman contract, close to Dubai."
+  },
+  {
+   "id": "commodity.wti",
+   "label": "Crude oil, WTI (world price, Sep 2026)",
+   "value": 96.9,
+   "unit": "USD/bbl",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.gas_us",
+   "label": "Natural gas, US Henry Hub (world price, Sep 2026)",
+   "value": 2.95,
+   "unit": "USD/MMBtu",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.gas_eu",
+   "label": "Natural gas, Europe TTF (world price, Sep 2026)",
+   "value": 25.42,
+   "unit": "USD/MMBtu",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.lng_japan",
+   "label": "LNG, Japan (world price, Sep 2026)",
+   "value": 14.25,
+   "unit": "USD/MMBtu",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.coal_aus",
+   "label": "Coal, Australia (world price, Sep 2026)",
+   "value": 147.1,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.coal_sa",
+   "label": "Coal, South Africa (world price, Sep 2026)",
+   "value": 98.2,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.urea",
+   "label": "Urea (E. Europe, bulk) (world price, Sep 2026)",
+   "value": 407.5,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.dap",
+   "label": "DAP fertiliser (world price, Sep 2026)",
+   "value": 800.6,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.tsp",
+   "label": "TSP fertiliser (world price, Sep 2026)",
+   "value": 690,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.potash",
+   "label": "Potassium chloride (world price, Sep 2026)",
+   "value": 367.5,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.phosrock",
+   "label": "Phosphate rock (world price, Sep 2026)",
+   "value": 170,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.aluminium",
+   "label": "Aluminium (LME) (world price, Sep 2026)",
+   "value": 3283,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.copper",
+   "label": "Copper (LME) (world price, Sep 2026)",
+   "value": 14474,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.iron_ore",
+   "label": "Iron ore, 62% Fe fines (world price, Sep 2026)",
+   "value": 97.7,
+   "unit": "USD/dmt",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.lead",
+   "label": "Lead (world price, Sep 2026)",
+   "value": 1873,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.nickel",
+   "label": "Nickel (world price, Sep 2026)",
+   "value": 16324,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.tin",
+   "label": "Tin (world price, Sep 2026)",
+   "value": 53712,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.zinc",
+   "label": "Zinc (world price, Sep 2026)",
+   "value": 4021,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.gold",
+   "label": "Gold (world price, Sep 2026)",
+   "value": 4319,
+   "unit": "USD/troy oz",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.silver",
+   "label": "Silver (world price, Sep 2026)",
+   "value": 64.6,
+   "unit": "USD/troy oz",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.platinum",
+   "label": "Platinum (world price, Sep 2026)",
+   "value": 1784,
+   "unit": "USD/troy oz",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.wheat",
+   "label": "Wheat, US HRW (world price, Sep 2026)",
+   "value": 347,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.maize",
+   "label": "Maize (world price, Sep 2026)",
+   "value": 239.6,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.rice",
+   "label": "Rice, Thai 5% (world price, Sep 2026)",
+   "value": 482,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.sugar",
+   "label": "Sugar, world (world price, Sep 2026)",
+   "value": 410,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 0.41 USD/kg."
+  },
+  {
+   "id": "commodity.palm_oil",
+   "label": "Palm oil (world price, Sep 2026)",
+   "value": 1180,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.soybean_oil",
+   "label": "Soybean oil (world price, Sep 2026)",
+   "value": 1615,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.soybeans",
+   "label": "Soybeans (world price, Sep 2026)",
+   "value": 524,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.soymeal",
+   "label": "Soybean meal (world price, Sep 2026)",
+   "value": 447,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.coconut_oil",
+   "label": "Coconut oil (world price, Sep 2026)",
+   "value": 2083,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.fishmeal",
+   "label": "Fish meal (world price, Sep 2026)",
+   "value": 2916,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "commodity.beef",
+   "label": "Beef (world price, Sep 2026)",
+   "value": 6860,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 6.86 USD/kg."
+  },
+  {
+   "id": "commodity.chicken",
+   "label": "Chicken (world price, Sep 2026)",
+   "value": 1810,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 1.81 USD/kg."
+  },
+  {
+   "id": "commodity.lamb",
+   "label": "Lamb (world price, Sep 2026)",
+   "value": 7260,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 7.26 USD/kg."
+  },
+  {
+   "id": "commodity.bananas",
+   "label": "Bananas (world price, Sep 2026)",
+   "value": 1120,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 1.12 USD/kg."
+  },
+  {
+   "id": "commodity.oranges",
+   "label": "Oranges (world price, Sep 2026)",
+   "value": 790,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 0.79 USD/kg."
+  },
+  {
+   "id": "commodity.coffee_arabica",
+   "label": "Coffee, Arabica (world price, Sep 2026)",
+   "value": 7260,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 7.26 USD/kg."
+  },
+  {
+   "id": "commodity.cocoa",
+   "label": "Cocoa (world price, Sep 2026)",
+   "value": 5920,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 5.92 USD/kg."
+  },
+  {
+   "id": "commodity.tea",
+   "label": "Tea, average (world price, Sep 2026)",
+   "value": 2850,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 2.85 USD/kg."
+  },
+  {
+   "id": "commodity.cotton",
+   "label": "Cotton (world price, Sep 2026)",
+   "value": 2100,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 2.10 USD/kg."
+  },
+  {
+   "id": "commodity.rubber",
+   "label": "Natural rubber, RSS3 (world price, Sep 2026)",
+   "value": 2750,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank: 2.75 USD/kg."
+  },
+  {
+   "id": "commodity.sawnwood",
+   "label": "Sawnwood, S.E. Asia (world price, Sep 2026)",
+   "value": 731.3,
+   "unit": "USD/m³",
+   "cls": "market",
+   "sources": [
+    "wb_pink_2026_10"
+   ],
+   "category": "commodity",
+   "confidence": "high",
+   "verified": "2026-12-05",
+   "effective": "2026-09-30",
+   "notes": "World Bank monthly average, nominal USD. Convert with the OMR peg (0.3845 OMR/USD)."
+  },
+  {
+   "id": "tax.cit_petroleum",
+   "label": "Income tax – petroleum sale income (EPSA companies)",
+   "value": 0.55,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "pwc_cit_petroleum",
+    "deloitte_oman_2026"
+   ],
+   "appliesTo": "Income from the sale of petroleum, computed under each Exploration and Production Sharing Agreement (EPSA)",
+   "confidence": "high",
+   "category": "tax",
+   "notes": "PwC: \"the income tax is not actually borne by the company\" – under an EPSA the government pays it out of its share of production. The platform applies 55% to project profit as a conservative proxy; the real government take depends on the EPSA cost-recovery and profit-oil split.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "tax.lng_note",
+   "label": "LNG companies – income tax rate under review",
+   "value": 0.15,
+   "unit": "fraction",
+   "cls": "reference",
+   "sources": [
+    "ey_oman_lng_tax_2016",
+    "pwc_cit"
+   ],
+   "appliesTo": "LNG producers",
+   "confidence": "low",
+   "category": "tax",
+   "notes": "Parliament approved higher rates for LNG, petrochemical and mining companies in 2016, subject to Royal Decree; the current LNG rate could not be confirmed from an official source. The standard 15% is used – confirm with the Tax Authority and the project’s government agreement.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "oil.pdo_uoc_2024",
+   "label": "PDO unit operating cost (2024)",
+   "value": 7.4,
+   "unit": "USD/bbl",
+   "cls": "reference",
+   "sources": [
+    "observer_pdo_2024"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2024-12-31",
+   "notes": "Petroleum Development Oman, Block 6. Operating cost only (excludes capital spending and government take). Total capex + opex in 2024: USD 7.264 billion.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "oil.oman_production_2025",
+   "label": "Oman crude & condensate production (mid-2025)",
+   "value": 775000,
+   "unit": "bbl/day",
+   "cls": "reference",
+   "sources": [
+    "usitc_oman_oilgas"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-06-30",
+   "notes": "Capacity above 1 million bbl/day; output follows OPEC+ quotas. Duqm refinery (OQ8) 230,000 bbl/day opened end-2024.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "lng.capex_greenfield_usa",
+   "label": "LNG liquefaction unit capex – greenfield lean gas (USA reference)",
+   "value": 1050,
+   "low": 600,
+   "high": 1400,
+   "unit": "USD/tpa",
+   "cls": "reference",
+   "sources": [
+    "oies_lng_cost_2018"
+   ],
+   "category": "construction",
+   "confidence": "medium",
+   "effective": "2018-10-01",
+   "notes": "OIES: plant costs fell from ~USD 2,000/tpa to USD 600–1,400/tpa; brownfield USA 700. Multiply by a location factor; 2018 money, not escalated.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "lng.cost_me_construction",
+   "label": "Liquefaction levelised cost – Middle East projects under construction (median)",
+   "value": 2.05,
+   "unit": "USD/MMBtu",
+   "cls": "reference",
+   "sources": [
+    "gecf_liquefaction_2026"
+   ],
+   "category": "construction",
+   "confidence": "medium",
+   "effective": "2026-05-04",
+   "notes": "GECF: capex + opex levelised; existing Middle East plants median 1.68, proposed 2.41 USD/MMBtu. Large onshore trains are typically 4–8+ Mtpa.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "commodity.ammonia_me",
+   "label": "Ammonia, fob Middle East (May 2026)",
+   "value": 799,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "intratec_nh3_2026"
+   ],
+   "category": "commodity",
+   "confidence": "medium",
+   "effective": "2026-05-31",
+   "notes": "Grey (gas-based) ammonia export spot. Latest free figure; later months are paywalled – confirm with Argus/ICIS before an investment decision.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "commodity.pp_raffia_me",
+   "label": "Polypropylene raffia, Middle East export (May 2026)",
+   "value": 1290,
+   "unit": "USD/t",
+   "cls": "market",
+   "sources": [
+    "intratec_pp_2026"
+   ],
+   "category": "commodity",
+   "confidence": "medium",
+   "effective": "2026-05-31",
+   "notes": "FOB netback, USD/t. Same month: Southeast Asia 1,370, Africa 1,680. Later months are paywalled – confirm with ICIS/Platts.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_fish",
+   "label": "Self-sufficiency – Fish (end-2025)",
+   "value": 1.46,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_dates",
+   "label": "Self-sufficiency – Dates (end-2025)",
+   "value": 0.99,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_vegetables",
+   "label": "Self-sufficiency – Vegetables (end-2025)",
+   "value": 0.77,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_eggs",
+   "label": "Self-sufficiency – Table eggs (end-2025)",
+   "value": 0.95,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "About 970 million eggs a year. Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_poultry",
+   "label": "Self-sufficiency – Poultry (white meat) (end-2025)",
+   "value": 0.62,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "Target above 74% by end-2026; above 90% once the Al Namaa poultry project runs. Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.selfsuff_red_meat",
+   "label": "Self-sufficiency – Red meat (end-2025)",
+   "value": 0.45,
+   "unit": "fraction",
+   "cls": "official",
+   "sources": [
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2025-12-31",
+   "notes": "Below 100% means Oman still imports part of demand – room for import substitution.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.mazoon_capacity",
+   "label": "Mazoon Dairy – processing capacity (case study)",
+   "value": 650000,
+   "unit": "L/day",
+   "cls": "reference",
+   "sources": [
+    "observer_mazoon_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2026-06-27",
+   "notes": "Al Sinainah, Al Buraimi; >12,387 cows at ~38 L/cow/day; 12 lines, ~150 products; operating since Oct 2019.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "food.asaffa_capacity",
+   "label": "A’Saffa Foods – broiler capacity after expansion (case study)",
+   "value": 60000000,
+   "unit": "birds/yr",
+   "cls": "reference",
+   "sources": [
+    "observer_asaffa_2026",
+    "mofa_food_security_2026"
+   ],
+   "category": "investment",
+   "confidence": "medium",
+   "effective": "2026-02-21",
+   "notes": "Up from 48 million birds (~60,000 t/yr after expansion, Q3 2026). 2025 parent revenue OMR 58.23 M, net profit OMR 6.45 M.",
+   "verified": "2026-12-05"
+  },
+  {
+   "id": "land.sohar_fz",
+   "label": "Sohar Freezone – raw land lease",
+   "value": 2.5,
+   "low": 2,
+   "high": 3,
+   "unit": "OMR/m²/yr",
+   "cls": "reference",
+   "sources": [
+    "sandan_zone_compare_2025",
+    "enterslice_zones_2025"
+   ],
+   "category": "land",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "notes": "Two 2025 market comparisons quote OMR 2–3/m²/yr for raw land in Sohar Freezone. Sohar Freezone does not publish a price list – get a quote from SOHAR Port and Freezone."
+  },
+  {
+   "id": "land.salalah_fz",
+   "label": "Salalah Free Zone – land lease",
+   "value": 1.25,
+   "low": 1,
+   "high": 1.5,
+   "unit": "OMR/m²/yr",
+   "cls": "reference",
+   "sources": [
+    "sandan_zone_compare_2025"
+   ],
+   "category": "land",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "notes": "One 2025 developer comparison quotes OMR 1–1.5/m²/yr. Salalah Free Zone states there is no universal public rent – rates are negotiated per plot."
+  },
+  {
+   "id": "land.khazaen",
+   "label": "Khazaen Economic City – serviced plot lease",
+   "value": 2.0,
+   "low": 1.8,
+   "high": 2.2,
+   "unit": "OMR/m²/yr",
+   "cls": "reference",
+   "sources": [
+    "sandan_zone_compare_2025",
+    "enterslice_zones_2025"
+   ],
+   "category": "land",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "notes": "Two 2025 market comparisons quote OMR 1.8–2.2/m²/yr for serviced plots (possibly one shared origin). Khazaen (Asyad) advertises land for lease without a published rate."
+  },
+  {
+   "id": "fuel.lpg_propane_cp",
+   "label": "LPG – Saudi Aramco propane contract price (December 2026)",
+   "value": 730,
+   "unit": "USD/t",
+   "low": 720,
+   "high": 790,
+   "cls": "market",
+   "sources": [
+    "argaam_lpg_dec2026",
+    "wisevoter_lpg_dec2026"
+   ],
+   "method": "Aramco CP for December 2026; low = November (730 − 10), high = butane CP 790. FOB Ras Tanura; freight and local distribution not included.",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "effective": "2026-12-01",
+   "category": "fuel"
+  },
+  {
+   "id": "fuel.ncv_natural_gas",
+   "label": "Net calorific value (LHV) – natural gas",
+   "value": 48.0,
+   "unit": "GJ/t",
+   "low": 46.5,
+   "high": 50.4,
+   "cls": "reference",
+   "sources": [
+    "ipcc_2006_v2_ch1"
+   ],
+   "method": "IPCC 2006 default NCV 48.0 TJ/Gg (95% CI 46.5–50.4).",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "environment"
+  },
+  {
+   "id": "fuel.ncv_lpg",
+   "label": "Net calorific value (LHV) – LPG",
+   "value": 47.3,
+   "unit": "GJ/t",
+   "low": 44.8,
+   "high": 52.2,
+   "cls": "reference",
+   "sources": [
+    "ipcc_2006_v2_ch1"
+   ],
+   "method": "IPCC 2006 default NCV 47.3 TJ/Gg (95% CI 44.8–52.2).",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "environment"
+  },
+  {
+   "id": "fuel.gcv_ncv_gas",
+   "label": "Gross / net calorific value ratio – natural gas (HHV/LHV)",
+   "value": 1.11,
+   "unit": "ratio",
+   "low": 1.1,
+   "high": 1.12,
+   "cls": "reference",
+   "sources": [
+    "ipcc_2006_v2_ch1"
+   ],
+   "method": "IPCC: NCV is about 10% less than GCV for natural gas → GCV/NCV ≈ 1/0.9 = 1.11. Oman gas contracts (IGC) are priced on GCV (HHV).",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "category": "environment"
+  },
+  {
+   "id": "commodity.sulphur_me",
+   "label": "Sulphur, Middle East spot FOB (mid-October 2026)",
+   "value": 765,
+   "unit": "USD/t",
+   "low": 740,
+   "high": 890,
+   "cls": "market",
+   "sources": [
+    "vinachem_sulphur_2026_11",
+    "cru_sulphur_426"
+   ],
+   "method": "Kpler Middle East spot USD 740–790/t by mid-October 2026 (centre 765); high = Adnoc October OSP USD 890/t. Late-August ME spot was 865–900 (CRU). Pre-2026 levels ≈ USD 500/t – prices are very volatile.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2026-10-15",
+   "category": "commodity"
+  },
+  {
+   "id": "commodity.h2so4",
+   "label": "Sulphuric acid, export FOB (Europe / Japan-Korea, late August 2026)",
+   "value": 310,
+   "unit": "USD/t",
+   "low": 215,
+   "high": 380,
+   "cls": "market",
+   "sources": [
+    "cru_sulphur_426",
+    "vinachem_sulphur_2026_11"
+   ],
+   "method": "CRU late-Aug 2026: European FOB 300–320, Japan/Korea FOB 310–320 → 310. Low = CRU forecast for Chile delivered (USD 215); high = India/Chile CFR (370–390). No Middle East FOB assessment is published openly.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2026-08-31",
+   "category": "commodity"
+  },
+  {
+   "id": "capex.h2so4_india",
+   "label": "Sulphuric acid plant cost – Coromandel, India (1,650 t/d, sulphur burning)",
+   "value": 400,
+   "unit": "INR crore",
+   "cls": "market",
+   "sources": [
+    "icn_coromandel_2023"
+   ],
+   "method": "Rs 400 crore ≈ USD 48–54 M (at 74–83 INR/USD, 2021–2023) → ≈ USD 31 k per t/d of capacity. Indian construction costs; scope of steam-turbine/desalination not stated.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2023-10-21",
+   "category": "investment"
+  },
+  {
+   "id": "capex.h2so4_maaden",
+   "label": "Sulphuric acid plant EPC contract – Ma'aden Waad Al Shamal (3 × 5,050 t/d + 150 MW power)",
+   "value": 764,
+   "unit": "USD million",
+   "cls": "market",
+   "sources": [
+    "digitalrefining_maaden_2014"
+   ],
+   "method": "USD 764 M / 15,150 t/d ≈ USD 50 k per t/d (2014, includes 2 × 75 MW heat-recovery power plants; EPC contract value only).",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2014-02-04",
+   "category": "investment"
+  },
+  {
+   "id": "product.sulphur_wg_retail_in",
+   "label": "Sulphur 80% WG retail price, India (Syngenta Thionutri 5 kg)",
+   "value": 229,
+   "unit": "INR/kg",
+   "low": 229,
+   "high": 266,
+   "cls": "market",
+   "sources": [
+    "kisanshop_thionutri"
+   ],
+   "method": "₹1,144 / 5 kg sale price (list ₹1,329 → 266/kg), incl. 18% GST and dealer margin.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2026-05-02",
+   "category": "commodity"
+  },
+  {
+   "id": "product.sulphur_wg_retail_eu",
+   "label": "Sulphur 80% WG retail price, EU (Syngenta Thiovit Jet 1 kg)",
+   "value": 5.34,
+   "unit": "EUR/kg",
+   "low": 5.2,
+   "high": 5.34,
+   "cls": "market",
+   "sources": [
+    "armuro_thiovit"
+   ],
+   "method": "Web-shop retail price incl. VAT; Microthiol Special WDG €5.20/kg.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2026-12-06",
+   "category": "commodity"
+  },
+  {
+   "id": "capex.wdg_eiri_6500",
+   "label": "Sulphur 80% WDG plant 6,500 t/yr – plant & machinery (India)",
+   "value": 4.0,
+   "unit": "INR crore",
+   "low": 0.43,
+   "high": 10.0,
+   "cls": "market",
+   "sources": [
+    "eiri_wdg_6500",
+    "eiri_wdg_100tpd"
+   ],
+   "method": "EIRI: P&M Rs 4 Cr for 6,500 t/yr (TCI Rs 9.61 Cr incl. land/building and 2 months WC). Range across EIRI listings: Rs 0.43 Cr (10 t/d) to Rs 10 Cr (100 t/d). Indian ex-works machinery prices.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "category": "investment"
+  },
+  {
+   "id": "capex.wdg_aci_2008",
+   "label": "Sulphur 80 WDG plant 4,000 t/yr – total project cost (Bangladesh, 2008)",
+   "value": 135,
+   "unit": "BDT million",
+   "cls": "market",
+   "sources": [
+    "dailystar_aci_2008"
+   ],
+   "method": "ACI Formulations: Tk 135 M (≈ USD 2 M at ~69 Tk/USD in 2008) incl. building; turnover Tk 292 M/yr ≈ Tk 73/kg ex-factory; payback ~3 years.",
+   "confidence": "medium",
+   "verified": "2026-12-06",
+   "effective": "2008-12-14",
+   "category": "investment"
+  },
+  {
+   "id": "capex.wdg_aksh",
+   "label": "Turnkey Sulphur WDG plant (250 kg/h start size), supplier list price",
+   "value": 65,
+   "unit": "INR lakh",
+   "cls": "market",
+   "sources": [
+    "aksh_wdg_plant"
+   ],
+   "method": "\"Starting from ₹65,00,000\" ex-works Ahmedabad, GST extra; 250–3,000+ kg/h; price depends on configuration.",
+   "confidence": "low",
+   "verified": "2026-12-06",
+   "category": "investment"
+  },
+  {
+   "id": "permits.pesticide_registration",
+   "label": "Oman pesticide product registration fees",
+   "value": 655,
+   "unit": "OMR per product & crop category",
+   "low": 155,
+   "high": 655,
+   "cls": "official",
+   "sources": [
+    "gov_om_pesticide_reg",
+    "customs_pesticide_permit"
+   ],
+   "method": "Preliminary registration 100 + testing 50 + certificate 5 + registration per crop category/pest 500 = OMR 655; 65 working days. Import permit OMR 3 per shipment.",
+   "confidence": "high",
+   "verified": "2026-12-06",
+   "effective": "2026-11-23",
+   "category": "permits"
+  },
+  {
+   "id": "fuel.lpg_oman",
+   "label": "LPG price in the Omani market (regulated, bulk supply to industry)",
+   "value": 3.0,
+   "unit": "USD/MMBtu",
+   "low": 3.0,
+   "high": 15.1,
+   "cls": "market",
+   "sources": [
+    "tey_nationalgas_2026",
+    "argaam_lpg_dec2026"
+   ],
+   "method": "Stated by the CEO of National Gas Company (80% of Oman's bulk LPG market), Jan 2026: \"USD 3 per million Btu\"; the regulated price has not changed for decades. New large users may be offered export parity instead (Aramco CP USD 730/t ≈ USD 15.1/MMBtu, the upper bound). Confirm with National Gas / Oman Gas Company.",
+   "confidence": "low",
+   "verified": "2026-12-06",
+   "effective": "2026-01-15",
+   "category": "fuel"
+  },
+  {
+   "id": "case.ibri2_cost",
+   "label": "Ibri II solar IPP (Oman) – total project cost",
+   "value": 411,
+   "unit": "USD million",
+   "low": 400,
+   "high": 422,
+   "cls": "official",
+   "sources": [
+    "aiib_ibri2",
+    "acwa_ibri2"
+   ],
+   "method": "AIIB ~US$400 M (2020), PV Tech ~US$417 M, ACWA US$422 M; 500 MWac → USD 800–844 per kWac.",
+   "confidence": "high",
+   "verified": "2026-12-07",
+   "effective": "2021-06-01",
+   "category": "investment"
+  },
+  {
+   "id": "case.pv_lcoe_2024",
+   "label": "Solar PV global weighted-average LCOE and capacity factor (2024)",
+   "value": 0.043,
+   "unit": "USD/kWh",
+   "low": 0.033,
+   "high": 0.07,
+   "cls": "reference",
+   "sources": [
+    "irena_rpgc2024"
+   ],
+   "method": "IRENA 2024: USD 0.043/kWh, capacity factor 17%; China 0.033, India 0.038.",
+   "confidence": "high",
+   "verified": "2026-12-07",
+   "category": "renewable"
+  }
+ ]
+}

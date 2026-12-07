@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-single
+.env
+*.log
+server/data/*.sqlite
+server/data/projects/
+data-check-report.json
+shots*/
+*.tsbuildinfo
