@@ -8,7 +8,6 @@ export const NAV: NavGroup[] = [
   { group: 'Start', hint: 'Your idea and your projects', items: [
     { id: 'home', label: 'Home & projects', needsProject: false },
     { id: 'guide', label: 'Guide & glossary', needsProject: false },
-    { id: 'saved', label: 'Saved projects & comparison', needsProject: false },
   ] },
   { group: 'Your result', hint: 'Is the idea worth it?', items: [
     { id: 'dashboard', label: 'Executive dashboard', needsProject: true },
@@ -37,6 +36,7 @@ export const NAV: NavGroup[] = [
     { id: 'database', label: 'Omani economic database', needsProject: false },
     { id: 'validation', label: 'Checked against real projects', needsProject: false },
     { id: 'sources', label: 'Sources & verification', needsProject: false },
+    { id: 'saved', label: 'Saved projects & comparison', needsProject: false },
     { id: 'settings', label: 'Settings', needsProject: false },
   ] },
 ];
