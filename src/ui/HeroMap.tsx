@@ -7,13 +7,13 @@
 // the Gulf-of-Oman coast and the long Dhofar tail toward Salalah all read clearly as Oman.
 const NODES: { id: string; name: string; x: number; y: number; tag: string }[] = [
   { id: 'sohar', name: 'Sohar', x: 285.2, y: 57.0, tag: 'Free Zone' },
-  { id: 'muscat', name: 'Muscat', x: 354.6, y: 72.4, tag: 'Capital' },
+  { id: 'muscat', name: 'Muscat', x: 354.6, y: 102.0, tag: 'Capital' },
   { id: 'sur', name: 'Sur', x: 387.8, y: 125.0, tag: 'Coastal' },
   { id: 'duqm', name: 'Duqm', x: 318.6, y: 267.6, tag: 'SEZ' },
   { id: 'salalah', name: 'Salalah', x: 157.2, y: 393.0, tag: 'Free Zone' },
 ];
 const HUB_X = 354.6;
-const HUB_Y = 72.4;
+const HUB_Y = 102.0;
 
 export default function HeroMap() {
   return (
