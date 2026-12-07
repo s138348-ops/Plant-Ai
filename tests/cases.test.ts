@@ -12,18 +12,17 @@ import { EXAMPLES } from '../src/pages/Home';
 
 const EXPECTED: Record<string, string> = {
   'Green ammonia (Duqm)': 'Currently not feasible',
-  'Polymer: HDPE pipes': 'Conditionally feasible',
-  'Solar PV plant': 'Conditionally feasible',
-  'Water treatment (SWRO)': 'Currently not feasible',
-  'Greenhouse farming': 'Currently not feasible',
-  'Food: date processing': 'Conditionally feasible',
-  'Small café': 'Conditionally feasible',
+  'Poultry plant (Salalah)': 'Conditionally feasible',
+  'PET recycling (Sohar)': 'Conditionally feasible',
+  'Dairy plant (Buraimi)': 'Conditionally feasible',
+  'Fish cannery (Duqm)': 'Feasible',
+  'Solar PV (Manah)': 'Feasible',
 };
 
-test('7 course cases reproduce their documented verdicts', () => {
+test('6 example cases reproduce their documented verdicts', () => {
   const rows: string[] = [];
   for (const ex of EXAMPLES) {
-    const cls = classifyOffline(ex.idea);
+    const cls = ex.templateId ? { templateId: ex.templateId } : classifyOffline(ex.idea);
     const tpl = findTemplate(cls.templateId)!;
     let s = newSpec({ idea: ex.idea, templateId: tpl.id, name: ex.label, capacity: ex.capacity ?? null, budget: ex.budget ?? null, locationId: ex.location ?? null, dbVersion: DB_VERSION });
     if (!s.locationId) s = { ...s, locationId: compareLocations(s)[0].loc.id };

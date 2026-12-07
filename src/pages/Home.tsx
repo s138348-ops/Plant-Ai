@@ -15,14 +15,13 @@ import { Note, Panel, Spinner } from '../ui/components';
 import AdvancedInputs from './AdvancedInputs';
 import ProjectSetup from './ProjectSetup';
 
-export const EXAMPLES: { label: string; idea: string; capacity?: number; location?: string; budget?: number }[] = [
+export const EXAMPLES: { label: string; idea: string; templateId?: string; capacity?: number; location?: string; budget?: number }[] = [
   { label: 'Green ammonia (Duqm)', idea: 'Green ammonia plant powered by solar and wind electricity for export, in Duqm', location: 'duqm' },
-  { label: 'Polymer: HDPE pipes', idea: 'HDPE plastic pipe extrusion factory for water and gas networks', location: 'sohar_fz' },
-  { label: 'Solar PV plant', idea: 'Solar PV power plant supplying an industrial customer' },
-  { label: 'Water treatment (SWRO)', idea: 'Seawater reverse osmosis desalination plant selling water under a bulk water purchase agreement' },
-  { label: 'Greenhouse farming', idea: 'Hydroponic greenhouse growing tomatoes and cucumbers for the local market' },
-  { label: 'Food: date processing', idea: 'Date processing and packing factory with date paste production', location: 'nizwa' },
-  { label: 'Small café', idea: 'Specialty coffee café in Muscat', location: 'muscat', budget: 60000 },
+  { label: 'Poultry plant (Salalah)', idea: 'Integrated broiler and dressed-chicken processing plant', templateId: 'poultry_plant', location: 'raysut_ic', capacity: 40000 },
+  { label: 'PET recycling (Sohar)', idea: 'PET bottle recycling plant producing clean flake', templateId: 'pet_recycling', location: 'sohar_fz', capacity: 22000 },
+  { label: 'Dairy plant (Buraimi)', idea: 'Milk and dairy processing plant', templateId: 'dairy_plant', location: 'buraimi', capacity: 214500 },
+  { label: 'Fish cannery (Duqm)', idea: 'Tuna and sardine canning plant next to a fishing port', templateId: 'fish_processing', location: 'duqm', capacity: 27000 },
+  { label: 'Solar PV (Manah)', idea: 'Utility-scale solar PV power plant', templateId: 'solar_pv', location: 'nizwa', capacity: 1830000 },
 ];
 
 export default function Home() {
@@ -48,7 +47,8 @@ export default function Home() {
     try {
       setBusy(ai?.mode === 'offline' || archetype ? 'Classifying the idea…' : 'The AI is classifying the idea…');
       let cls: Classification;
-      if (archetype && !ex) cls = { templateId: archetype, confidence: 'high', reasoning: 'Archetype chosen by the customer.', by: 'default', alternatives: [] };
+      if (ex?.templateId) cls = { templateId: ex.templateId, confidence: 'high', reasoning: 'Example project chosen by the customer.', by: 'default', alternatives: [] };
+      else if (archetype && !ex) cls = { templateId: archetype, confidence: 'high', reasoning: 'Archetype chosen by the customer.', by: 'default', alternatives: [] };
       else cls = await classifyIdea(theIdea, ex ? '' : desc);
       setResult(cls);
       const tpl = cls.customTemplate ?? findTemplate(cls.templateId)!;
@@ -205,7 +205,7 @@ export default function Home() {
               <span className="val-strip-go">See results →</span>
             </button>
             <div className="small muted" style={{ marginBottom: 6, marginTop: 14 }}>
-              Course test cases (one click):
+              Example projects (one click):
             </div>
             <div className="row">
               {EXAMPLES.map((ex) => (

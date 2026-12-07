@@ -34,7 +34,12 @@ function linkify(text: string): ReactNode[] {
   );
 }
 
-function offlineAnswer(q: string): string {
+function offlineAnswer(q: string, a?: any): string {
+  if (a && /result|explain|npv|irr|payback|feasib|profit|decision|worth|my project|summary/i.test(q)) {
+    const k = a.result.kpis;
+    const f = (n: number) => Math.round(n).toLocaleString('en-US');
+    return `Your project “${a.built.template.name}” at ${a.built.location.name}: total investment ${f(k.tci)} OMR, NPV ${f(k.npv)} OMR, IRR ${(k.irr * 100).toFixed(1)}%. Decision: ${a.decision.cls}. ${k.npv >= 0 ? 'A positive NPV means the project earns more than its cost of capital.' : 'A negative NPV means the project does not yet earn its cost of capital – try a better location, a higher price or lower costs.'} Open the Decision dashboard for the full breakdown.`;
+  }
   const r = searchDatabase(q, 6);
   if (!r.datapoints.length && !r.locations.length) return 'AI is not connected, and the cited database has no entry matching these words. Try other keywords (for example “electricity tariff”, “VAT”, “salary”, “work permit”, “Duqm land rent”, “foreign ownership”), or open the Guide & glossary page.';
   const lines = r.datapoints.map((d) => `• ${d.label}: ${d.value} ${d.unit} (${d.dataClass}, verified ${d.verified}) – ${d.sources.map((s) => `${s.publisher}${s.url ? ' ' + s.url : ''}`).join('; ')}`);
@@ -43,7 +48,7 @@ function offlineAnswer(q: string): string {
 }
 
 export default function ChatWidget() {
-  const { spec, ai, page } = useApp();
+  const { spec, ai, page, analysis } = useApp();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [box, setBox] = useState('');
@@ -66,7 +71,7 @@ export default function ChatWidget() {
     if (!q || busy) return;
     setBox('');
     if (offline) {
-      setMsgs((m) => [...m, { role: 'user', content: q }, { role: 'assistant', content: offlineAnswer(q) }]);
+      setMsgs((m) => [...m, { role: 'user', content: q }, { role: 'assistant', content: offlineAnswer(q, analysis) }]);
       return;
     }
     const history = msgs.filter((m) => m.role !== 'tool').map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
