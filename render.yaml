@@ -13,7 +13,7 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: OFP_ALLOWED_ORIGINS
-        value: https://YOUR-GITHUB-USERNAME.github.io
+        value: https://s138348-ops.github.io
       - key: OFP_DAILY_LIMIT
         value: "200"
       - key: NODE_VERSION

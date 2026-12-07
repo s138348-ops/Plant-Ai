@@ -1,7 +1,7 @@
 name: Deploy website (GitHub Pages)
 
 # Builds the site and publishes dist/ to the gh-pages branch, which GitHub Pages serves at
-# https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO-NAME/
+# https://s138348-ops.github.io/Plant-Design-Project/
 on:
   push:
     branches: [main]
